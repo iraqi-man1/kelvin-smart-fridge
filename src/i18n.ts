@@ -44,6 +44,12 @@ const en = {
     tvoc: { name: 'TVOC (volatile organics)', short: 'TVOC' },
   } as Record<Metric, { name: string; short: string }>,
   card: { above: 'Above limit', vsPrevious: 'vs previous', max: 'Max' },
+  tview: {
+    label: 'Chart style',
+    styles: { lines: 'Lines', area: 'Mountains', bars: 'Equalizer', ecg: 'Heartbeat', candles: 'Candles', clock: '24-hour clock' },
+    clockNote: 'One lap is 24 hours, midnight at the top; the further from the centre, the higher the reading. The dashed ring is the limit.',
+    linesOnly: 'Forecast and comparison are on the Lines style.',
+  },
   view: {
     label: 'Display style',
     styles: { cards: 'Cards', gauge: 'Speedometer', heatmap: 'Heatmap', tubes: 'Liquid tubes', rings: 'Rings', radar: 'Radar', led: 'LED display' },
@@ -456,6 +462,12 @@ const ar: Dict = {
     tvoc: { name: 'المركبات العضوية المتطايرة', short: 'TVOC' },
   },
   card: { above: 'أعلى من الحد', vsPrevious: 'عن القراءة السابقة', max: 'الحد الأعلى' },
+  tview: {
+    label: 'شكل المخطط',
+    styles: { lines: 'خطوط', area: 'جبال', bars: 'موازن صوت', ecg: 'نبض القلب', candles: 'شموع', clock: 'ساعة 24' },
+    clockNote: 'اللفة الكاملة 24 ساعة ومنتصف الليل بالأعلى، وكلما ابتعدت عن المركز ارتفعت القراءة. الحلقة المنقطة هي الحد.',
+    linesOnly: 'التوقع والمقارنة متوفران في شكل الخطوط.',
+  },
   view: {
     label: 'شكل العرض',
     styles: { cards: 'بطاقات', gauge: 'عداد سرعة', heatmap: 'خريطة حرارية', tubes: 'أنابيب سائل', rings: 'حلقات', radar: 'رادار', led: 'شاشة LED' },
@@ -866,6 +878,12 @@ const ms: Dict = {
     tvoc: { name: 'TVOC (sebatian organik meruap)', short: 'TVOC' },
   },
   card: { above: 'Melebihi had', vsPrevious: 'berbanding sebelum', max: 'Had maks' },
+  tview: {
+    label: 'Gaya carta',
+    styles: { lines: 'Garisan', area: 'Gunung', bars: 'Penyama', ecg: 'Degupan', candles: 'Lilin', clock: 'Jam 24 jam' },
+    clockNote: 'Satu pusingan ialah 24 jam, tengah malam di atas; semakin jauh dari pusat, semakin tinggi bacaan. Cincin putus-putus ialah had.',
+    linesOnly: 'Ramalan dan perbandingan ada pada gaya Garisan.',
+  },
   view: {
     label: 'Gaya paparan',
     styles: { cards: 'Kad', gauge: 'Meter laju', heatmap: 'Peta haba', tubes: 'Tiub cecair', rings: 'Cincin', radar: 'Radar', led: 'Paparan LED' },

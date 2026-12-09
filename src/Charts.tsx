@@ -12,7 +12,7 @@ export function niceStep(range: number, count: number) {
   return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * pow;
 }
 
-function domainFor(values: number[]) {
+export function domainFor(values: number[]) {
   if (!values.length) return { min: 0, max: 1, ticks: [] as number[] };
   let lo = Math.min(...values), hi = Math.max(...values);
   if (hi - lo < 2) { lo -= 1; hi += 1; }
