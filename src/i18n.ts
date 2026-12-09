@@ -46,8 +46,15 @@ const en = {
   card: { above: 'Above limit', vsPrevious: 'vs previous', max: 'Max' },
   tview: {
     label: 'Chart style',
-    styles: { lines: 'Lines', area: 'Mountains', bars: 'Equalizer', ecg: 'Heartbeat', candles: 'Candles', clock: '24-hour clock' },
-    clockNote: 'One lap is 24 hours, midnight at the top; the further from the centre, the higher the reading. The dashed ring is the limit.',
+    styles: { lines: 'Lines', stripes: 'Stripes', skyline: 'Skyline', ocean: 'Ocean', equalizer: 'Equalizer', bubbles: 'Bubbles', burst: 'Sunburst' },
+    hints: {
+      stripes: 'Each stripe is a moment: blue is the lowest reading in this period, red the highest. A red mark on top means over the limit.',
+      skyline: 'Each building is a moment: taller and more lit windows mean a higher reading. A red building with a beacon is over the limit.',
+      ocean: 'The sea level is the reading, with foam flowing along the surface. The buoy rides the latest reading.',
+      equalizer: 'Each column is a moment: lit blocks climb with the reading and turn red past the limit. The faint block is the peak.',
+      bubbles: 'Each bubble is a moment: bigger and higher means a higher reading. Red bubbles went over the limit.',
+      burst: 'One lap is 24 hours, midnight at the top. Each ray is 15 minutes: longer means higher. The dashed ring is the limit.',
+    },
     linesOnly: 'Forecast and comparison are on the Lines style.',
   },
   view: {
@@ -464,8 +471,15 @@ const ar: Dict = {
   card: { above: 'أعلى من الحد', vsPrevious: 'عن القراءة السابقة', max: 'الحد الأعلى' },
   tview: {
     label: 'شكل المخطط',
-    styles: { lines: 'خطوط', area: 'جبال', bars: 'موازن صوت', ecg: 'نبض القلب', candles: 'شموع', clock: 'ساعة 24' },
-    clockNote: 'اللفة الكاملة 24 ساعة ومنتصف الليل بالأعلى، وكلما ابتعدت عن المركز ارتفعت القراءة. الحلقة المنقطة هي الحد.',
+    styles: { lines: 'خطوط', stripes: 'أشرطة', skyline: 'أفق مدينة', ocean: 'محيط', equalizer: 'موازن صوت', bubbles: 'فقاعات', burst: 'شمس' },
+    hints: {
+      stripes: 'كل شريط لحظة: الأزرق أقل قراءة في الفترة والأحمر أعلاها. العلامة الحمراء بالأعلى تعني تجاوز الحد.',
+      skyline: 'كل بناية لحظة: كلما علت البناية وأضاءت نوافذها أكثر فالقراءة أعلى. البناية الحمراء بمنارتها تجاوزت الحد.',
+      ocean: 'مستوى البحر هو القراءة، والزبد يجري على سطحه. العوّامة ترافق آخر قراءة.',
+      equalizer: 'كل عمود لحظة: الكتل المضيئة تصعد مع القراءة وتصير حمراء بعد الحد. الكتلة الباهتة هي القمة.',
+      bubbles: 'كل فقاعة لحظة: كلما كبرت وارتفعت فالقراءة أعلى. الفقاعات الحمراء تجاوزت الحد.',
+      burst: 'اللفة الكاملة 24 ساعة ومنتصف الليل بالأعلى. كل شعاع 15 دقيقة: الأطول يعني قراءة أعلى. الحلقة المنقطة هي الحد.',
+    },
     linesOnly: 'التوقع والمقارنة متوفران في شكل الخطوط.',
   },
   view: {
@@ -880,8 +894,15 @@ const ms: Dict = {
   card: { above: 'Melebihi had', vsPrevious: 'berbanding sebelum', max: 'Had maks' },
   tview: {
     label: 'Gaya carta',
-    styles: { lines: 'Garisan', area: 'Gunung', bars: 'Penyama', ecg: 'Degupan', candles: 'Lilin', clock: 'Jam 24 jam' },
-    clockNote: 'Satu pusingan ialah 24 jam, tengah malam di atas; semakin jauh dari pusat, semakin tinggi bacaan. Cincin putus-putus ialah had.',
+    styles: { lines: 'Garisan', stripes: 'Jalur', skyline: 'Latar bandar', ocean: 'Lautan', equalizer: 'Penyama', bubbles: 'Gelembung', burst: 'Mentari' },
+    hints: {
+      stripes: 'Setiap jalur ialah satu detik: biru bacaan terendah dalam tempoh ini, merah yang tertinggi. Tanda merah di atas bermaksud melebihi had.',
+      skyline: 'Setiap bangunan ialah satu detik: lebih tinggi dan lebih banyak tingkap bernyala bermaksud bacaan lebih tinggi. Bangunan merah berpenanda melebihi had.',
+      ocean: 'Paras laut ialah bacaan, dengan buih mengalir di permukaan. Pelampung mengikut bacaan terkini.',
+      equalizer: 'Setiap lajur ialah satu detik: blok bernyala naik dengan bacaan dan jadi merah melepasi had. Blok pudar ialah puncak.',
+      bubbles: 'Setiap gelembung ialah satu detik: lebih besar dan lebih tinggi bermaksud bacaan lebih tinggi. Gelembung merah melebihi had.',
+      burst: 'Satu pusingan ialah 24 jam, tengah malam di atas. Setiap sinar 15 minit: lebih panjang bermaksud lebih tinggi. Cincin putus-putus ialah had.',
+    },
     linesOnly: 'Ramalan dan perbandingan ada pada gaya Garisan.',
   },
   view: {

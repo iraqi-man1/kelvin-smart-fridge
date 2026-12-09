@@ -1368,33 +1368,32 @@ button.val-row.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(-
   .bubble { display: none; }
 }
 
-/* Chart styles: readings over time as mountains, an equalizer, a heartbeat monitor, candles or a 24-hour clock */
+/* Chart styles: readings over time as stripes, a skyline, an ocean, an equalizer, bubbles or a sunburst */
 .chart-styles .segment { display: inline-flex; align-items: center; justify-content: center; width: 32px; padding: 0; }
-.tc-bars .strip-row svg rect, .tc-candles .strip-row svg rect { transition: opacity .15s; }
-.tc-ecg { padding: 12px 14px 8px; border-radius: var(--radius); background: #080b10; box-shadow: inset 0 0 50px rgba(0, 0, 0, .6); color: #aeb9c6; }
-.tc-ecg .strip-cursor, .tc-ecg .strip-limit, .tc-ecg .strip-name small { color: #6c7a8a; }
-.tc-ecg .strip-cursor b, .tc-ecg .strip-name, .tc-ecg .strip-value { color: #e6e9ed; }
-.tc-ecg .strip-value.over { color: #ff6b6b; }
-.tc-ecg .strip-row + .strip-row { border-top-color: #1c2530; }
-.tc-ecg .strip-chart .grid, .tc-ecg .grid { stroke: #16202a; }
-.tc-ecg .tick, .tc-ecg .strip-axis text { fill: #5c6a7a; }
-.tc-ecg .strip-axis, .tc-ecg .strip-axis line { stroke: #1f2933; border-color: #1f2933; }
-.tc-ecg .cursor-line { stroke: #6c7a8a; }
-.tc-ecg circle[stroke='var(--surface)'] { stroke: #080b10; }
-.ecg-line { filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 6px rgba(255, 255, 255, .15)); }
-.ecg-ping { transform-box: fill-box; transform-origin: center; animation: ecg-ping 1.8s ease-out infinite; }
-@keyframes ecg-ping { from { transform: scale(1); opacity: .8; } to { transform: scale(4.5); opacity: 0; } }
-.tc-clock .clock-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.tc .view-hint { margin-top: 10px; }
+.star { animation: twinkle 3s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: .2; } }
+.beacon { animation: led-glow 1s ease-in-out infinite; }
+.sea-foam { stroke-opacity: .65; stroke-dasharray: 5 16; animation: foam 2.4s linear infinite; }
+.sea-foam.slow { stroke-opacity: .35; animation-duration: 4s; animation-direction: reverse; }
+@keyframes foam { to { stroke-dashoffset: -42; } }
+.buoy { transition: transform .6s ease; }
+.bob { animation: bob 2.2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-3px) rotate(6deg); } }
+.bubble-dot { transform-box: fill-box; transform-origin: center; animation: float 3.6s ease-in-out infinite; }
+.bubble-dot.over { animation-duration: 1.4s; }
+@keyframes float { 50% { transform: translateY(-3px) scale(1.06); } }
+.tc-burst .clock-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
 .clock-card { margin: 0; padding: 8px 4px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); }
 .clock-card.is-over { border-color: var(--alert-line); }
 .clock-card figcaption { display: flex; align-items: center; gap: 7px; padding: 0 8px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
 .clock-card svg { display: block; width: 100%; height: auto; max-width: 240px; margin: 0 auto; direction: ltr; }
 .clock-ring { fill: none; stroke: var(--line); }
-.clock-spoke { stroke: var(--line-2); }
 .clock-hour { font: 10px 'IBM Plex Mono', monospace; fill: var(--ink-3); }
-.clock-limit { fill: none; stroke: var(--alert); stroke-width: 1.3; stroke-dasharray: 4 3; opacity: .8; }
+.clock-limit { fill: none; stroke: var(--alert); stroke-width: 1.3; stroke-dasharray: 4 3; opacity: .85; }
 .clock-value { font-size: 17px; font-weight: 500; fill: var(--ink); }
 .clock-value.over { fill: var(--alert); }
 .clock-unit { font-size: 9.5px; fill: var(--ink-3); }
-.tc-clock .view-hint { margin-top: 10px; }
-@media (prefers-reduced-motion: reduce) { .ecg-ping { animation: none; opacity: 0; } }
+.ray { stroke-width: 2.4; stroke-linecap: round; animation: ray-in .7s ease-out both; }
+@keyframes ray-in { from { stroke-opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .star, .beacon, .sea-foam, .bob, .bubble-dot, .ray { animation: none; } }

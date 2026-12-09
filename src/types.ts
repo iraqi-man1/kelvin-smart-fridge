@@ -48,4 +48,4 @@ export type TelegramConfig = {
 export type NtfyPriority = 'min' | 'low' | 'default' | 'high' | 'urgent';
 
 /** How the readings over time are drawn (chosen by each user). */
-export type ChartStyle = 'lines' | 'area' | 'bars' | 'ecg' | 'candles' | 'clock';
+export type ChartStyle = 'lines' | 'stripes' | 'skyline' | 'ocean' | 'equalizer' | 'bubbles' | 'burst';

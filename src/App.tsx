@@ -55,7 +55,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
   const [draft, setDraft] = useState(settings);
   const [mode, setMode] = useState<'demo' | 'live'>(() => user.prefs?.mode === 'live' ? 'live' : 'demo');
   // How the four readings are drawn (cards, speedometer, heatmap, ...); each user's own choice.
-  const [readoutStyle, setReadoutStyle] = useState<ReadoutStyle>(() => isReadoutStyle(user.prefs?.readoutStyle) ? user.prefs.readoutStyle : 'cards');
+  const [readoutStyle, setReadoutStyle] = useState<ReadoutStyle>(() => isReadoutStyle(user.prefs?.readoutStyle) ? user.prefs.readoutStyle : 'gauge');
   const [demo, setDemo] = useState<Reading[]>(createDemoHistory);
   const [live, setLive] = useState<Reading[]>([]);
   const [now, setNow] = useState(Date.now());
@@ -64,7 +64,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
   const [mobileNav, setMobileNav] = useState(false);
   const [toast, setToast] = useState('');
   const [period, setPeriod] = useState(24);
-  const [chartStyle, setChartStyle] = useState<ChartStyle>(() => isChartStyle(user.prefs?.chartStyle) ? user.prefs.chartStyle : 'lines');
+  const [chartStyle, setChartStyle] = useState<ChartStyle>(() => isChartStyle(user.prefs?.chartStyle) ? user.prefs.chartStyle : 'skyline');
   const [showForecast, setShowForecast] = useState(true);
   // Compare the chart with an earlier period: the one just before, yesterday, or last week.
   const [compareWith, setCompareWith] = useState<'off' | 'prev' | 'day' | 'week'>('off');
