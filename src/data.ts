@@ -26,6 +26,12 @@ export const metricInfo: Record<Metric, { unit: string; color: string; sensor: s
   tvoc: { unit: 'ppb', color: '#c2255c', sensor: 'CCS811', max: 1000, digits: 0 },
 };
 
+/** The top of a metric's scale: the sensor's range, stretched when the value or the limit goes past it. */
+export function scaleMax(metric: Metric, value: number | undefined, settings: Settings) {
+  const round = metric === 'eco2' || metric === 'tvoc' ? 100 : 10;
+  return Math.max(metricInfo[metric].max, Math.ceil(Math.max(value ?? 0, limitFor(metric, settings)) * 1.15 / round) * round);
+}
+
 export const fmt = (m: Metric, v?: number) => v === undefined ? '—' : v.toFixed(metricInfo[m].digits);
 
 // DHT11 reports whole degrees and whole percent; the CCS811 whole ppm and ppb.

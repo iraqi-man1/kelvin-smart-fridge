@@ -7,12 +7,12 @@ export type User = {
 };
 
 /** A code was emailed: `challenge` names it, `email` is the masked address, `resendIn` in seconds. */
-import type { Lang, Reading, Settings } from './types';
+import type { Lang, Reading, ReadoutStyle, Settings } from './types';
 
 /** What the account keeps on the server, so it follows the user to any browser. */
 export type Prefs = {
   settings?: Partial<Settings>; lock?: { hidden: string; idle: number };
-  lang?: Lang; theme?: 'light' | 'dark'; mode?: 'demo' | 'live';
+  lang?: Lang; theme?: 'light' | 'dark'; mode?: 'demo' | 'live'; readoutStyle?: ReadoutStyle;
 };
 
 export type Role = 'admin' | 'member' | 'viewer';
