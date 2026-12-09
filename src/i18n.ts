@@ -184,6 +184,7 @@ const en = {
     footnote: 'The cost uses the price per kWh in Settings and leaves out other bill charges. Parts on 3.3 V run through the board’s regulator, so they draw the same current from the 5 V input.',
   },
   xl: {
+    createdBy: (app: string) => `Created by ${app}`,
     sheet: 'Readings', summary: 'Summary', title: 'readings export', date: 'Date', time: 'Time', status: 'Status', device: 'Device',
     exportedAt: 'Exported at', by: 'Exported by', first: 'First reading', last: 'Last reading', count: 'Number of readings', alerts: 'Readings over a limit', measure: 'Measure',
     energySheet: 'Energy', energyTitle: 'energy use', energyNote: 'Estimated from each part’s datasheet current and the readings the device sent; there is no power sensor.',
@@ -609,6 +610,7 @@ const ar: Dict = {
     footnote: 'التكلفة بسعر الكيلوواط ساعة في الإعدادات ولا تشمل رسوم الفاتورة الأخرى. القطع التي تعمل على 3.3 V تمر عبر منظّم اللوحة، فتسحب التيار نفسه من مدخل 5 V.',
   },
   xl: {
+    createdBy: (app: string) => `أُنشئ بواسطة ${app}`,
     sheet: 'القراءات', summary: 'الملخص', title: 'تصدير القراءات', date: 'التاريخ', time: 'الوقت', status: 'الحالة', device: 'الجهاز',
     exportedAt: 'وقت التصدير', by: 'صدّره', first: 'أول قراءة', last: 'آخر قراءة', count: 'عدد القراءات', alerts: 'قراءات تجاوزت الحد', measure: 'القياس',
     energySheet: 'الطاقة', energyTitle: 'استهلاك الطاقة', energyNote: 'تقدير من تيار كل قطعة حسب ورقة بياناتها ومن القراءات التي أرسلها الجهاز؛ بدون حساس طاقة.',
@@ -1032,6 +1034,7 @@ const ms: Dict = {
     footnote: 'Kos menggunakan harga per kWj dalam Tetapan dan tidak termasuk caj bil lain. Komponen 3.3 V melalui pengatur papan, jadi ia menarik arus yang sama daripada input 5 V.',
   },
   xl: {
+    createdBy: (app: string) => `Dicipta oleh ${app}`,
     sheet: 'Bacaan', summary: 'Ringkasan', title: 'eksport bacaan', date: 'Tarikh', time: 'Masa', status: 'Status', device: 'Peranti',
     exportedAt: 'Dieksport pada', by: 'Dieksport oleh', first: 'Bacaan pertama', last: 'Bacaan terakhir', count: 'Bilangan bacaan', alerts: 'Bacaan melepasi had', measure: 'Ukuran',
     energySheet: 'Tenaga', energyTitle: 'penggunaan tenaga', energyNote: 'Dianggarkan daripada arus setiap komponen (lembaran data) dan bacaan yang dihantar peranti; tiada penderia kuasa.',
