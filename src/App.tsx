@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, CircleAlert, FileSpreadsheet,
-  ExternalLink, Lock, Menu, Minus, PlugZap, RefreshCw, Moon, Search, Settings2, Sun, X,
+  ArrowLeft, ArrowRight, Check, CircleAlert, FileSpreadsheet,
+  ExternalLink, Lock, Menu, PlugZap, RefreshCw, Moon, Search, Settings2, Sun, X,
 } from 'lucide-react';
-import { ScaleBar, StripChart, type Comparison } from './Charts';
+import { StripChart, type Comparison } from './Charts';
+import { isReadoutStyle, Readouts } from './Readouts';
 import { AuditPage } from './AuditPage';
 import { horizonFor } from './forecast';
 import {
-  createDemoHistory, currencies, dateFormat, defaults, exceeds, fmt, formatEnergy, formatMoney, formatUptime, isAlert, limitFor,
+  createDemoHistory, currencies, dateFormat, defaults, exceeds, fmt, formatEnergy, formatMoney, formatUptime, isAlert,
   demoRange, metricInfo, metrics, nextDemoReading, OFF_GAP, POLL_MS, READING_EVERY, sanitizeSettings, shortTime, timeFormat,
 } from './data';
 import { AccountPage, Avatar } from './Account';
@@ -23,7 +24,7 @@ import { downloadExcel } from './excel';
 import { dictionaries, I18n, langs } from './i18n';
 import { parts } from './power';
 import { Secret, SecretInput, Segmented, SelectField, SwitchField, ThemeToggle, TooltipProvider, useTheme } from './ui';
-import type { Lang, Metric, NtfyPriority, Page, Reading, Settings, TelegramConfig } from './types';
+import type { Lang, Metric, NtfyPriority, Page, ReadoutStyle, Reading, Settings, TelegramConfig } from './types';
 
 /** A long random ntfy topic: on ntfy.sh, whoever knows the name can read it. */
 const randomTopic = () => `kelvin-${Array.from(crypto.getRandomValues(new Uint8Array(10)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('')}`;
@@ -52,6 +53,8 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
   const viewer = user.role === 'viewer';
   const [draft, setDraft] = useState(settings);
   const [mode, setMode] = useState<'demo' | 'live'>(() => user.prefs?.mode === 'live' ? 'live' : 'demo');
+  // How the four readings are drawn (cards, speedometer, heatmap, ...); each user's own choice.
+  const [readoutStyle, setReadoutStyle] = useState<ReadoutStyle>(() => isReadoutStyle(user.prefs?.readoutStyle) ? user.prefs.readoutStyle : 'cards');
   const [demo, setDemo] = useState<Reading[]>(createDemoHistory);
   const [live, setLive] = useState<Reading[]>([]);
   const [now, setNow] = useState(Date.now());
@@ -267,23 +270,8 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
     </section>;
   }
 
-  const readouts = <div className="readouts">{metrics.map(metric => {
-    const info = metricInfo[metric];
-    const v = latest?.[metric];
-    const over = v !== undefined && exceeds(metric, v, settings);
-    const delta = v !== undefined && previous ? +(v - previous[metric]).toFixed(info.digits) : undefined;
-    const Trend = delta === undefined || delta === 0 ? Minus : delta > 0 ? ArrowUp : ArrowDown;
-    return <article className={`metric-card ${metric} ${over ? 'is-over' : ''}`} key={metric}>
-      <header><span className="swatch" style={{ background: info.color }}/><h2>{t.metric[metric].name}</h2><span className="source mono">{info.sensor}</span></header>
-      <div className="metric-value" dir="ltr"><strong className="mono">{fmt(metric, v)}</strong><span>{info.unit}</span></div>
-      <div className="metric-meta">
-        {over ? <span className="state alert"><CircleAlert size={14}/>{t.card.above}</span>
-          : <span className="trend"><Trend size={14}/><span className="mono" dir="ltr">{delta === undefined ? '—' : `${delta > 0 ? '+' : ''}${delta.toFixed(info.digits)}`}</span> {t.card.vsPrevious}</span>}
-        <span className="limit-note">{t.card.max} <span className="mono" dir="ltr">{limitFor(metric, settings)}</span></span>
-      </div>
-      <ScaleBar metric={metric} value={v} settings={settings}/>
-    </article>;
-  })}</div>;
+  const readouts = <Readouts style={readoutStyle} onStyle={next => { setReadoutStyle(next); savePrefs({ readoutStyle: next }); }}
+    readings={readings} latest={latest} previous={previous} settings={settings} now={now}/>;
 
   const compareOptions: (readonly ['off' | 'prev' | 'day' | 'week', string])[] = [['off', t.chart.cmp.off], ['prev', t.chart.cmp.prev], ...(period < 24 ? [['day', t.chart.cmp.day] as const] : []), ...(period < 168 ? [['week', t.chart.cmp.week] as const] : [])];
   const chart = <section className={`panel chart-panel ${page === 'sensors' ? 'span-all' : 'span-2'}`}>

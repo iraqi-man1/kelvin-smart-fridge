@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { forecast, forecastAt, gapFor, smoothPath, type Forecast } from './forecast';
-import { exceeds, fmt, limitFor, metricInfo, metrics, shortTime, timeFormat } from './data';
+import { exceeds, fmt, limitFor, metricInfo, metrics, scaleMax, shortTime, timeFormat } from './data';
 import { useT } from './i18n';
 import type { Metric, Reading, Settings } from './types';
 
@@ -191,8 +191,7 @@ export function StripChart({ data, start, end, settings, horizon = 0, compare = 
 export function ScaleBar({ metric, value, settings }: { metric: Metric; value?: number; settings: Settings }) {
   const limit = limitFor(metric, settings);
   const min = 0;
-  const round = metric === 'eco2' || metric === 'tvoc' ? 100 : 10;
-  const max = Math.max(metricInfo[metric].max, Math.ceil(Math.max(value ?? 0, limit) * 1.15 / round) * round);
+  const max = scaleMax(metric, value, settings);
   const pct = (v: number) => clamp((v - min) / (max - min) * 100);
   const at = pct(limit);
   return <div className="scale" dir="ltr" aria-hidden="true">

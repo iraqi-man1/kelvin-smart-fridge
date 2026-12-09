@@ -44,6 +44,14 @@ const en = {
     tvoc: { name: 'TVOC (volatile organics)', short: 'TVOC' },
   } as Record<Metric, { name: string; short: string }>,
   card: { above: 'Above limit', vsPrevious: 'vs previous', max: 'Max' },
+  view: {
+    label: 'Display style',
+    styles: { cards: 'Cards', gauge: 'Speedometer', heatmap: 'Heatmap', tubes: 'Liquid tubes', rings: 'Rings', radar: 'Radar', led: 'LED display' },
+    limit: 'Limit', previous: 'Previous reading', ofLimit: 'of limit', less: 'Less', more: 'More', noData: 'No reading', overLimit: 'Over limit',
+    heatTitle: 'Last 24 hours', heatHint: 'Each square is 10 minutes, each column one hour. Hover a square to read it.',
+    radarHint: 'Each corner is the reading as a share of its limit. The dashed ring is the limit.',
+    ringsHint: 'Each ring fills towards its limit. Tap a row to show it in the middle.',
+  },
   chart: {
     compare: 'Compare', cmp: { off: 'No comparison', prev: 'Previous period', day: 'Yesterday', week: 'Last week' },
     cmpLabel: { prev: 'Previous period', day: 'Yesterday', week: 'Last week' },
@@ -448,6 +456,14 @@ const ar: Dict = {
     tvoc: { name: 'المركبات العضوية المتطايرة', short: 'TVOC' },
   },
   card: { above: 'أعلى من الحد', vsPrevious: 'عن القراءة السابقة', max: 'الحد الأعلى' },
+  view: {
+    label: 'شكل العرض',
+    styles: { cards: 'بطاقات', gauge: 'عداد سرعة', heatmap: 'خريطة حرارية', tubes: 'أنابيب سائل', rings: 'حلقات', radar: 'رادار', led: 'شاشة LED' },
+    limit: 'الحد', previous: 'القراءة السابقة', ofLimit: 'من الحد', less: 'أقل', more: 'أكثر', noData: 'لا توجد قراءة', overLimit: 'تجاوز الحد',
+    heatTitle: 'آخر 24 ساعة', heatHint: 'كل مربع = 10 دقائق، وكل عمود = ساعة. مرّر المؤشر على أي مربع لقراءته.',
+    radarHint: 'كل زاوية هي القراءة كنسبة من حدها الأعلى. الحلقة المنقطة هي الحد.',
+    ringsHint: 'كل حلقة تمتلئ باتجاه حدها. اضغط على أي صف لعرضه في الوسط.',
+  },
   chart: {
     compare: 'مقارنة', cmp: { off: 'بدون مقارنة', prev: 'الفترة السابقة', day: 'أمس', week: 'الأسبوع الماضي' },
     cmpLabel: { prev: 'الفترة السابقة', day: 'أمس', week: 'الأسبوع الماضي' },
@@ -850,6 +866,14 @@ const ms: Dict = {
     tvoc: { name: 'TVOC (sebatian organik meruap)', short: 'TVOC' },
   },
   card: { above: 'Melebihi had', vsPrevious: 'berbanding sebelum', max: 'Had maks' },
+  view: {
+    label: 'Gaya paparan',
+    styles: { cards: 'Kad', gauge: 'Meter laju', heatmap: 'Peta haba', tubes: 'Tiub cecair', rings: 'Cincin', radar: 'Radar', led: 'Paparan LED' },
+    limit: 'Had', previous: 'Bacaan sebelum', ofLimit: 'daripada had', less: 'Kurang', more: 'Lebih', noData: 'Tiada bacaan', overLimit: 'Melebihi had',
+    heatTitle: '24 jam lepas', heatHint: 'Setiap petak ialah 10 minit, setiap lajur satu jam. Halakan penuding ke petak untuk membacanya.',
+    radarHint: 'Setiap bucu ialah bacaan sebagai peratusan hadnya. Cincin putus-putus ialah had.',
+    ringsHint: 'Setiap cincin terisi menghampiri hadnya. Ketik satu baris untuk memaparkannya di tengah.',
+  },
   chart: {
     compare: 'Banding', cmp: { off: 'Tiada perbandingan', prev: 'Tempoh sebelum', day: 'Semalam', week: 'Minggu lepas' },
     cmpLabel: { prev: 'Tempoh sebelum', day: 'Semalam', week: 'Minggu lepas' },
