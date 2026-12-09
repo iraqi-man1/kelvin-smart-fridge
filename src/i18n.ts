@@ -46,10 +46,20 @@ const en = {
   card: { above: 'Above limit', vsPrevious: 'vs previous', max: 'Max' },
   tview: {
     label: 'Chart style',
-    styles: { lines: 'Lines', area: 'Mountains', bars: 'Equalizer', ecg: 'Heartbeat', candles: 'Candles', clock: '24-hour clock' },
-    clockNote: 'One lap is 24 hours, midnight at the top; the further from the centre, the higher the reading. The dashed ring is the limit.',
+    styles: { lines: 'Lines', stripes: 'Stripes', skyline: 'Skyline', ocean: 'Ocean', equalizer: 'Equalizer', bubbles: 'Bubbles', burst: 'Sunburst' },
+    hints: {
+      stripes: 'Each stripe is a moment: blue is the lowest reading in this period, red the highest. A red mark on top means over the limit.',
+      skyline: 'Each building is a moment: taller and more lit windows mean a higher reading. A red building with a beacon is over the limit.',
+      ocean: 'The sea level is the reading, with foam flowing along the surface. The buoy rides the latest reading.',
+      equalizer: 'Each column is a moment: lit blocks climb with the reading and turn red past the limit. The faint block is the peak.',
+      bubbles: 'Each bubble is a moment: bigger and higher means a higher reading. Red bubbles went over the limit.',
+      burst: 'One lap is 24 hours, midnight at the top. Each ray is 15 minutes: longer means higher. The dashed ring is the limit.',
+    },
     linesOnly: 'Forecast and comparison are on the Lines style.',
   },
+  navLayout: { button: 'Menu layout', title: 'Menu layout', hint: 'Choose where the navigation lives. It is saved to your account.',
+    modes: { side: 'Side menu', 'side-end': 'Side, other edge', rail: 'Icon rail', top: 'Top bar', dock: 'Floating dock' } as Record<string, string>,
+    autohide: 'Hide while scrolling down', autohideHint: 'The top bar and the dock slide away as you read and return when you scroll up.' },
   view: {
     label: 'Display style',
     styles: { cards: 'Cards', gauge: 'Speedometer', heatmap: 'Heatmap', tubes: 'Liquid tubes', rings: 'Rings', radar: 'Radar', led: 'LED display' },
@@ -177,6 +187,7 @@ const en = {
     footnote: 'The cost uses the price per kWh in Settings and leaves out other bill charges. Parts on 3.3 V run through the board’s regulator, so they draw the same current from the 5 V input.',
   },
   xl: {
+    createdBy: (app: string) => `Created by ${app}`,
     sheet: 'Readings', summary: 'Summary', title: 'readings export', date: 'Date', time: 'Time', status: 'Status', device: 'Device',
     exportedAt: 'Exported at', by: 'Exported by', first: 'First reading', last: 'Last reading', count: 'Number of readings', alerts: 'Readings over a limit', measure: 'Measure',
     energySheet: 'Energy', energyTitle: 'energy use', energyNote: 'Estimated from each part’s datasheet current and the readings the device sent; there is no power sensor.',
@@ -464,10 +475,20 @@ const ar: Dict = {
   card: { above: 'أعلى من الحد', vsPrevious: 'عن القراءة السابقة', max: 'الحد الأعلى' },
   tview: {
     label: 'شكل المخطط',
-    styles: { lines: 'خطوط', area: 'جبال', bars: 'موازن صوت', ecg: 'نبض القلب', candles: 'شموع', clock: 'ساعة 24' },
-    clockNote: 'اللفة الكاملة 24 ساعة ومنتصف الليل بالأعلى، وكلما ابتعدت عن المركز ارتفعت القراءة. الحلقة المنقطة هي الحد.',
+    styles: { lines: 'خطوط', stripes: 'أشرطة', skyline: 'أفق مدينة', ocean: 'محيط', equalizer: 'موازن صوت', bubbles: 'فقاعات', burst: 'شمس' },
+    hints: {
+      stripes: 'كل شريط لحظة: الأزرق أقل قراءة في الفترة والأحمر أعلاها. العلامة الحمراء بالأعلى تعني تجاوز الحد.',
+      skyline: 'كل بناية لحظة: كلما علت البناية وأضاءت نوافذها أكثر فالقراءة أعلى. البناية الحمراء بمنارتها تجاوزت الحد.',
+      ocean: 'مستوى البحر هو القراءة، والزبد يجري على سطحه. العوّامة ترافق آخر قراءة.',
+      equalizer: 'كل عمود لحظة: الكتل المضيئة تصعد مع القراءة وتصير حمراء بعد الحد. الكتلة الباهتة هي القمة.',
+      bubbles: 'كل فقاعة لحظة: كلما كبرت وارتفعت فالقراءة أعلى. الفقاعات الحمراء تجاوزت الحد.',
+      burst: 'اللفة الكاملة 24 ساعة ومنتصف الليل بالأعلى. كل شعاع 15 دقيقة: الأطول يعني قراءة أعلى. الحلقة المنقطة هي الحد.',
+    },
     linesOnly: 'التوقع والمقارنة متوفران في شكل الخطوط.',
   },
+  navLayout: { button: 'شكل القائمة', title: 'شكل القائمة', hint: 'اختر مكان شريط التنقل. يُحفظ في حسابك.',
+    modes: { side: 'قائمة جانبية', 'side-end': 'جانبية من الجهة الأخرى', rail: 'شريط أيقونات', top: 'شريط علوي', dock: 'رصيف عائم' } as Record<string, string>,
+    autohide: 'إخفاء عند النزول بالتمرير', autohideHint: 'ينزلق الشريط العلوي والرصيف بعيدًا أثناء القراءة ويعودان عند التمرير للأعلى.' },
   view: {
     label: 'شكل العرض',
     styles: { cards: 'بطاقات', gauge: 'عداد سرعة', heatmap: 'خريطة حرارية', tubes: 'أنابيب سائل', rings: 'حلقات', radar: 'رادار', led: 'شاشة LED' },
@@ -595,6 +616,7 @@ const ar: Dict = {
     footnote: 'التكلفة بسعر الكيلوواط ساعة في الإعدادات ولا تشمل رسوم الفاتورة الأخرى. القطع التي تعمل على 3.3 V تمر عبر منظّم اللوحة، فتسحب التيار نفسه من مدخل 5 V.',
   },
   xl: {
+    createdBy: (app: string) => `أُنشئ بواسطة ${app}`,
     sheet: 'القراءات', summary: 'الملخص', title: 'تصدير القراءات', date: 'التاريخ', time: 'الوقت', status: 'الحالة', device: 'الجهاز',
     exportedAt: 'وقت التصدير', by: 'صدّره', first: 'أول قراءة', last: 'آخر قراءة', count: 'عدد القراءات', alerts: 'قراءات تجاوزت الحد', measure: 'القياس',
     energySheet: 'الطاقة', energyTitle: 'استهلاك الطاقة', energyNote: 'تقدير من تيار كل قطعة حسب ورقة بياناتها ومن القراءات التي أرسلها الجهاز؛ بدون حساس طاقة.',
@@ -880,10 +902,20 @@ const ms: Dict = {
   card: { above: 'Melebihi had', vsPrevious: 'berbanding sebelum', max: 'Had maks' },
   tview: {
     label: 'Gaya carta',
-    styles: { lines: 'Garisan', area: 'Gunung', bars: 'Penyama', ecg: 'Degupan', candles: 'Lilin', clock: 'Jam 24 jam' },
-    clockNote: 'Satu pusingan ialah 24 jam, tengah malam di atas; semakin jauh dari pusat, semakin tinggi bacaan. Cincin putus-putus ialah had.',
+    styles: { lines: 'Garisan', stripes: 'Jalur', skyline: 'Latar bandar', ocean: 'Lautan', equalizer: 'Penyama', bubbles: 'Gelembung', burst: 'Mentari' },
+    hints: {
+      stripes: 'Setiap jalur ialah satu detik: biru bacaan terendah dalam tempoh ini, merah yang tertinggi. Tanda merah di atas bermaksud melebihi had.',
+      skyline: 'Setiap bangunan ialah satu detik: lebih tinggi dan lebih banyak tingkap bernyala bermaksud bacaan lebih tinggi. Bangunan merah berpenanda melebihi had.',
+      ocean: 'Paras laut ialah bacaan, dengan buih mengalir di permukaan. Pelampung mengikut bacaan terkini.',
+      equalizer: 'Setiap lajur ialah satu detik: blok bernyala naik dengan bacaan dan jadi merah melepasi had. Blok pudar ialah puncak.',
+      bubbles: 'Setiap gelembung ialah satu detik: lebih besar dan lebih tinggi bermaksud bacaan lebih tinggi. Gelembung merah melebihi had.',
+      burst: 'Satu pusingan ialah 24 jam, tengah malam di atas. Setiap sinar 15 minit: lebih panjang bermaksud lebih tinggi. Cincin putus-putus ialah had.',
+    },
     linesOnly: 'Ramalan dan perbandingan ada pada gaya Garisan.',
   },
+  navLayout: { button: 'Susun atur menu', title: 'Susun atur menu', hint: 'Pilih di mana navigasi berada. Disimpan dalam akaun anda.',
+    modes: { side: 'Menu sisi', 'side-end': 'Sisi, tepi lain', rail: 'Rel ikon', top: 'Bar atas', dock: 'Dok terapung' } as Record<string, string>,
+    autohide: 'Sorok ketika tatal ke bawah', autohideHint: 'Bar atas dan dok meluncur pergi semasa anda membaca dan kembali apabila anda tatal ke atas.' },
   view: {
     label: 'Gaya paparan',
     styles: { cards: 'Kad', gauge: 'Meter laju', heatmap: 'Peta haba', tubes: 'Tiub cecair', rings: 'Cincin', radar: 'Radar', led: 'Paparan LED' },
@@ -1011,6 +1043,7 @@ const ms: Dict = {
     footnote: 'Kos menggunakan harga per kWj dalam Tetapan dan tidak termasuk caj bil lain. Komponen 3.3 V melalui pengatur papan, jadi ia menarik arus yang sama daripada input 5 V.',
   },
   xl: {
+    createdBy: (app: string) => `Dicipta oleh ${app}`,
     sheet: 'Bacaan', summary: 'Ringkasan', title: 'eksport bacaan', date: 'Tarikh', time: 'Masa', status: 'Status', device: 'Peranti',
     exportedAt: 'Dieksport pada', by: 'Dieksport oleh', first: 'Bacaan pertama', last: 'Bacaan terakhir', count: 'Bilangan bacaan', alerts: 'Bacaan melepasi had', measure: 'Ukuran',
     energySheet: 'Tenaga', energyTitle: 'penggunaan tenaga', energyNote: 'Dianggarkan daripada arus setiap komponen (lembaran data) dan bacaan yang dihantar peranti; tiada penderia kuasa.',

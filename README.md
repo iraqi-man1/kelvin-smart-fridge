@@ -78,7 +78,7 @@ Every screen here is the real app running on sample data.
 |---|---|
 | **Live monitoring** | Temperature, humidity, eCO₂ and TVOC with your own limits. Charts over 24 hours, 3 days or 7 days, compared with the previous period. |
 | **Seven ways to see the readings** | Switch the four live readings between cards, a car-style **speedometer**, a GitHub-style **heatmap** of the last 24 hours, **liquid tubes**, activity **rings**, a **radar**, and a retro **LED display**. The choice is saved with your account. |
-| **Creative time charts** | Readings over time can also be drawn as mountains, an equalizer, a glowing heartbeat monitor, candlesticks, or a 24-hour clock. Lines keep the forecast and comparison. |
+| **Creative time charts** | Readings over time can be drawn as climate-style stripes, a night skyline, a flowing ocean, an LED equalizer, bubbles, or a 24-hour sunburst. Lines keep the forecast and comparison. |
 | **Forecast** | A trend line with a 95% confidence band, plus warnings like *"may cross the limit in about 45 minutes"*. |
 | **Alerts** | Telegram and ntfy push alerts with a custom message template, a "back to normal" message, and an alert log. |
 | **Energy** | Current, mAh per day and since power-on, an hour-by-hour chart, and cost per day and month. No power sensor needed. |
