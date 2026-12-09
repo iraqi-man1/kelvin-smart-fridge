@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { StripChart, type Comparison } from './Charts';
 import { isReadoutStyle, Readouts } from './Readouts';
+import { ChartStylePicker, isChartStyle, TimeChart } from './TimeCharts';
 import { AuditPage } from './AuditPage';
 import { horizonFor } from './forecast';
 import {
@@ -24,7 +25,7 @@ import { downloadExcel } from './excel';
 import { dictionaries, I18n, langs } from './i18n';
 import { parts } from './power';
 import { Secret, SecretInput, Segmented, SelectField, SwitchField, ThemeToggle, TooltipProvider, useTheme } from './ui';
-import type { Lang, Metric, NtfyPriority, Page, ReadoutStyle, Reading, Settings, TelegramConfig } from './types';
+import type { ChartStyle, Lang, Metric, NtfyPriority, Page, ReadoutStyle, Reading, Settings, TelegramConfig } from './types';
 
 /** A long random ntfy topic: on ntfy.sh, whoever knows the name can read it. */
 const randomTopic = () => `kelvin-${Array.from(crypto.getRandomValues(new Uint8Array(10)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('')}`;
@@ -63,6 +64,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
   const [mobileNav, setMobileNav] = useState(false);
   const [toast, setToast] = useState('');
   const [period, setPeriod] = useState(24);
+  const [chartStyle, setChartStyle] = useState<ChartStyle>(() => isChartStyle(user.prefs?.chartStyle) ? user.prefs.chartStyle : 'lines');
   const [showForecast, setShowForecast] = useState(true);
   // Compare the chart with an earlier period: the one just before, yesterday, or last week.
   const [compareWith, setCompareWith] = useState<'off' | 'prev' | 'day' | 'week'>('off');
@@ -278,14 +280,15 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
     <header className="panel-head">
       <div><h2>{t.chart.title}</h2><p>{t.chart.sub}</p></div>
       <div className="chart-controls">
-        <label className="fc-toggle"><input type="checkbox" checked={showForecast} onChange={e => setShowForecast(e.target.checked)}/>{t.chart.showForecast}</label>
+        <ChartStylePicker value={chartStyle} onChange={next => { setChartStyle(next); savePrefs({ chartStyle: next }); }}/>
+        {chartStyle === 'lines' && <label className="fc-toggle"><input type="checkbox" checked={showForecast} onChange={e => setShowForecast(e.target.checked)}/>{t.chart.showForecast}</label>}
         <Segmented label={t.chart.period} value={String(period)} onChange={v => { setPeriod(+v); if ((+v >= 24 && compareWith === 'day') || (+v >= 168 && compareWith === 'week')) setCompareWith('prev'); }} options={[['24', t.chart.h24], ['72', t.chart.d3], ['168', t.chart.d7]]}/>
-        <label className="cmp-select"><span>{t.chart.compare}</span>
+        {chartStyle === 'lines' && <label className="cmp-select"><span>{t.chart.compare}</span>
           <select value={compareWith} onChange={e => setCompareWith(e.target.value as typeof compareWith)}>{compareOptions.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
-        </label>
+        </label>}
       </div>
     </header>
-    <StripChart data={chartData} start={now - period * 3600000} end={now} settings={settings} horizon={showForecast ? horizonFor(period) : 0} compare={comparison}/>
+    {chartStyle !== 'lines' ? <TimeChart style={chartStyle} data={chartData} start={now - period * 3600000} end={now} settings={settings}/> : <StripChart data={chartData} start={now - period * 3600000} end={now} settings={settings} horizon={showForecast ? horizonFor(period) : 0} compare={comparison}/>}
   </section>;
 
   const device = <section className="panel device-panel">

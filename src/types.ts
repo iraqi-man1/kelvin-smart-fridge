@@ -46,3 +46,6 @@ export type TelegramConfig = {
   ntfy: { enabled: boolean; server: string; topic: string; priority: NtfyPriority; hasToken: boolean; fromEnv: boolean };
 };
 export type NtfyPriority = 'min' | 'low' | 'default' | 'high' | 'urgent';
+
+/** How the readings over time are drawn (chosen by each user). */
+export type ChartStyle = 'lines' | 'area' | 'bars' | 'ecg' | 'candles' | 'clock';
