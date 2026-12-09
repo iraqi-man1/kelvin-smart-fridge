@@ -1,4 +1,4 @@
-import { useEffect, useState, type ComponentType } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react';
 import { Bell, BookOpen, ChevronDown, Cpu, LayoutGrid, LifeBuoy, List, MonitorSmartphone, PlugZap, Send, ShieldCheck, Users, Workflow, Zap, CircleHelp, ScrollText } from 'lucide-react';
 import { useT } from './i18n';
 import type { Page } from './types';
@@ -13,8 +13,9 @@ const readOpen = (): string[] | null => { try { const v = JSON.parse(localStorag
  * The side menu as a tree: each group opens to show its pages on a branch line.
  * The group holding the current page always stays open; the rest remember their state.
  */
-export function SideNav({ page, admin, unread, onGo }: { page: Page; admin: boolean; unread: number; onGo: (p: Page) => void }) {
+export function SideNav({ page, admin, unread, onGo, flat, magnify }: { page: Page; admin: boolean; unread: number; onGo: (p: Page) => void; flat?: boolean; magnify?: boolean }) {
   const { t } = useT();
+  const box = useRef<HTMLElement>(null);
   const groups: Group[] = [
     { id: 'monitor', icon: LayoutGrid, items: [['overview', LayoutGrid], ['energy', Zap], ['sensors', Cpu], ['history', List], ['alerts', Bell]] },
     { id: 'device', icon: MonitorSmartphone, items: [['connect', PlugZap]] },
@@ -29,7 +30,37 @@ export function SideNav({ page, admin, unread, onGo }: { page: Page; admin: bool
 
   const toggle = (id: string) => setOpen(o => o.includes(id) ? o.filter(x => x !== id) : [...o, id]);
 
-  return <nav className="side-nav" aria-label={t.navGroups.label}>{groups.map(g => {
+  // Flat layouts (rail, top bar, dock): one pill glides to the current page instead of each item lighting up on its own.
+  const placePill = () => {
+    const el = box.current; if (!el || !flat) return;
+    const on = el.querySelector<HTMLElement>('.nav-flat[aria-current="page"]');
+    if (!on) { el.style.setProperty('--pill-o', '0'); return; }
+    el.style.setProperty('--pill-x', `${on.offsetLeft}px`); el.style.setProperty('--pill-y', `${on.offsetTop}px`);
+    el.style.setProperty('--pill-w', `${on.offsetWidth}px`); el.style.setProperty('--pill-h', `${on.offsetHeight}px`);
+    el.style.setProperty('--pill-o', '1');
+  };
+  useLayoutEffect(placePill, [page, flat, t]); // eslint-disable-line react-hooks/exhaustive-deps
+  // The nav changes size when the layout changes (column, bar, dock), so re-measure whenever it does.
+  useEffect(() => { const el = box.current; if (!flat || !el) return; const ro = new ResizeObserver(placePill); ro.observe(el); return () => ro.disconnect(); }, [flat]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Dock magnification: icons swell towards the pointer, like a macOS dock.
+  const swell = (e: React.PointerEvent) => {
+    const el = box.current; if (!el || !magnify || e.pointerType !== 'mouse') return;
+    el.querySelectorAll<HTMLElement>('.nav-flat').forEach(b => {
+      const r = b.getBoundingClientRect(); const d = Math.abs(e.clientX - (r.left + r.width / 2));
+      b.style.setProperty('--swell', String(1 + 0.55 * Math.max(0, 1 - d / 110) ** 2));
+    });
+  };
+  const rest = () => box.current?.querySelectorAll<HTMLElement>('.nav-flat').forEach(b => b.style.removeProperty('--swell'));
+
+  if (flat) return <nav ref={box} className={`side-nav nav-flat-wrap ${magnify ? 'magnify' : ''}`} aria-label={t.navGroups.label} onPointerMove={swell} onPointerLeave={rest}>
+    <span className="nav-pill" aria-hidden="true"/>
+    {groups.map((g, gi) => <div key={g.id} className="nav-flat-group" role="group" aria-label={t.navGroups[g.id]} data-first={gi === 0 || undefined}>{g.items.map(([id, Icon]) => <button key={id} onClick={() => onGo(id)} className={`nav-flat ${page === id ? 'active' : ''}`} aria-current={page === id ? 'page' : undefined} aria-label={t.nav[id]} title={t.nav[id]}>
+      <Icon size={18}/><span>{t.nav[id]}</span>{id === 'alerts' && unread > 0 && <span className="nav-count">{unread}</span>}
+    </button>)}</div>)}
+  </nav>;
+
+  return <nav ref={box} className="side-nav" aria-label={t.navGroups.label}>{groups.map(g => {
     const isOpen = open.includes(g.id);
     const count = g.items.some(([id]) => id === 'alerts') ? unread : 0;
     return <div key={g.id} className={`nav-tree ${isOpen ? 'open' : ''} ${holding === g.id ? 'holding' : ''}`}>

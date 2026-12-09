@@ -57,6 +57,9 @@ const en = {
     },
     linesOnly: 'Forecast and comparison are on the Lines style.',
   },
+  navLayout: { button: 'Menu layout', title: 'Menu layout', hint: 'Choose where the navigation lives. It is saved to your account.',
+    modes: { side: 'Side menu', 'side-end': 'Side, other edge', rail: 'Icon rail', top: 'Top bar', dock: 'Floating dock' } as Record<string, string>,
+    autohide: 'Hide while scrolling down', autohideHint: 'The top bar and the dock slide away as you read and return when you scroll up.' },
   view: {
     label: 'Display style',
     styles: { cards: 'Cards', gauge: 'Speedometer', heatmap: 'Heatmap', tubes: 'Liquid tubes', rings: 'Rings', radar: 'Radar', led: 'LED display' },
@@ -483,6 +486,9 @@ const ar: Dict = {
     },
     linesOnly: 'التوقع والمقارنة متوفران في شكل الخطوط.',
   },
+  navLayout: { button: 'شكل القائمة', title: 'شكل القائمة', hint: 'اختر مكان شريط التنقل. يُحفظ في حسابك.',
+    modes: { side: 'قائمة جانبية', 'side-end': 'جانبية من الجهة الأخرى', rail: 'شريط أيقونات', top: 'شريط علوي', dock: 'رصيف عائم' } as Record<string, string>,
+    autohide: 'إخفاء عند النزول بالتمرير', autohideHint: 'ينزلق الشريط العلوي والرصيف بعيدًا أثناء القراءة ويعودان عند التمرير للأعلى.' },
   view: {
     label: 'شكل العرض',
     styles: { cards: 'بطاقات', gauge: 'عداد سرعة', heatmap: 'خريطة حرارية', tubes: 'أنابيب سائل', rings: 'حلقات', radar: 'رادار', led: 'شاشة LED' },
@@ -907,6 +913,9 @@ const ms: Dict = {
     },
     linesOnly: 'Ramalan dan perbandingan ada pada gaya Garisan.',
   },
+  navLayout: { button: 'Susun atur menu', title: 'Susun atur menu', hint: 'Pilih di mana navigasi berada. Disimpan dalam akaun anda.',
+    modes: { side: 'Menu sisi', 'side-end': 'Sisi, tepi lain', rail: 'Rel ikon', top: 'Bar atas', dock: 'Dok terapung' } as Record<string, string>,
+    autohide: 'Sorok ketika tatal ke bawah', autohideHint: 'Bar atas dan dok meluncur pergi semasa anda membaca dan kembali apabila anda tatal ke atas.' },
   view: {
     label: 'Gaya paparan',
     styles: { cards: 'Kad', gauge: 'Meter laju', heatmap: 'Peta haba', tubes: 'Tiub cecair', rings: 'Cincin', radar: 'Radar', led: 'Paparan LED' },

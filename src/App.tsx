@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft, ArrowRight, Check, CircleAlert, FileSpreadsheet,
-  ExternalLink, Lock, Menu, PlugZap, RefreshCw, Moon, Search, Settings2, Sun, X,
+  ExternalLink, LayoutPanelLeft, Lock, Menu, PlugZap, RefreshCw, Moon, Search, Settings2, Sun, X,
 } from 'lucide-react';
 import { StripChart, type Comparison } from './Charts';
 import { isReadoutStyle, Readouts } from './Readouts';
+import { NavLayoutDialog } from './NavLayout';
+import { useMedia, useScrollAway, vt } from './navMotion';
 import { ChartStylePicker, isChartStyle, TimeChart } from './TimeCharts';
 import { AuditPage } from './AuditPage';
 import { horizonFor } from './forecast';
@@ -25,6 +27,7 @@ import { downloadExcel } from './excel';
 import { dictionaries, I18n, langs } from './i18n';
 import { parts } from './power';
 import { Secret, SecretInput, Segmented, SelectField, SwitchField, ThemeToggle, TooltipProvider, useTheme } from './ui';
+import { isNavMode, type NavMode } from './types';
 import type { ChartStyle, Lang, Metric, NtfyPriority, Page, ReadoutStyle, Reading, Settings, TelegramConfig } from './types';
 
 /** A long random ntfy topic: on ntfy.sh, whoever knows the name can read it. */
@@ -56,6 +59,14 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
   const [mode, setMode] = useState<'demo' | 'live'>(() => user.prefs?.mode === 'live' ? 'live' : 'demo');
   // How the four readings are drawn (cards, speedometer, heatmap, ...); each user's own choice.
   const [readoutStyle, setReadoutStyle] = useState<ReadoutStyle>(() => isReadoutStyle(user.prefs?.readoutStyle) ? user.prefs.readoutStyle : 'gauge');
+  // Where the navigation lives (side, rail, top bar, dock) and whether it slides away while reading; each user's own choice.
+  const [navMode, setNavMode] = useState<NavMode>(() => isNavMode(user.prefs?.nav) ? user.prefs.nav : 'side');
+  const [navHide, setNavHide] = useState(() => user.prefs?.navHide === true);
+  const [navAway, setNavAway] = useState(false);
+  const [layoutOpen, setLayoutOpen] = useState(false);
+  const wide = useMedia('(min-width: 1024px)');
+  const mode2 = wide ? navMode : 'side';
+  useScrollAway(navHide && (mode2 === 'top' || mode2 === 'dock'), setNavAway);
   const [demo, setDemo] = useState<Reading[]>(createDemoHistory);
   const [live, setLive] = useState<Reading[]>([]);
   const [now, setNow] = useState(Date.now());
@@ -76,7 +87,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
   const [storage, setStorage] = useState<{ kind: string; label: string; readings: number } | null>(null);
   const [lastReadAlert, setLastReadAlert] = useState(0);
   const { theme, toggle } = useTheme();
-  const toggleTheme = () => { toggle(); savePrefs({ theme: theme === 'dark' ? 'light' : 'dark' }); };
+  const toggleTheme = () => { vt(toggle); savePrefs({ theme: theme === 'dark' ? 'light' : 'dark' }); };
   const [tgEnabled, setTgEnabled] = useState(true);
   const [tg, setTg] = useState<TelegramConfig | null>(null);
   const [tgToken, setTgToken] = useState('');
@@ -187,7 +198,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
   const age = latest ? Math.max(0, Math.floor((now - latest.timestamp) / 1000)) : 0;
   const list = (items: string[]) => items.join(t.dir === 'rtl' ? '، ' : ', ');
 
-  function navigate(next: Page) { setPage(next); setMobileNav(false); window.scrollTo({ top: 0 }); }
+  function navigate(next: Page) { vt(() => { setPage(next); setMobileNav(false); window.scrollTo({ top: 0 }); }); setNavAway(false); }
   async function refresh() {
     setRefreshing(true);
     if (mode === 'demo') setDemo(p => { const next = nextDemoReading(p.at(-1)!); return next ? [...p, next].slice(-2000) : p; });
@@ -342,7 +353,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
     {langs.map(([l, label]) => <button key={l} lang={l} aria-pressed={lang === l} title={dictionaries[l].langName} onClick={() => setLang(l)}>{label}</button>)}
   </div>;
 
-  return <I18n.Provider value={{ lang, t }}><TooltipProvider delayDuration={300}><div className={`app-shell ${mobileNav ? 'nav-open' : ''}`}>
+  return <I18n.Provider value={{ lang, t }}><TooltipProvider delayDuration={300}><div className={`app-shell nav-${mode2} ${navHide && (mode2 === 'top' || mode2 === 'dock') ? 'nav-autohide' : ''} ${navAway ? 'nav-away' : ''} ${mobileNav ? 'nav-open' : ''}`}>
     <header className="mobile-bar">
       <button className="icon-button" onClick={() => setMobileNav(true)} aria-label={t.openMenu}><Menu size={20}/></button>
       <span className="wordmark">{APP_NAME}</span>
@@ -353,7 +364,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
 
     <aside className="sidebar">
       <div className="brand"><img className="brand-mark" src="/favicon.svg" alt="" aria-hidden="true"/><div><span className="wordmark" lang="en">{APP_NAME}</span><small>{t.tagline}</small></div></div>
-      <SideNav page={page} admin={canManage(user)} unread={unread} onGo={go}/>
+      <SideNav page={page} admin={canManage(user)} unread={unread} onGo={go} flat={mode2 !== 'side' && mode2 !== 'side-end'} magnify={mode2 === 'dock'}/>
       {/* Your own things sit at the bottom: settings, theme, lock, then your account. */}
       <div className="nav-group nav-bottom">
         <button className={`nav-item ${page === 'settings' ? 'active' : ''}`} onClick={openSettings} aria-current={page === 'settings' ? 'page' : undefined}><Settings2 size={18}/><span>{t.settings}</span></button>
@@ -378,6 +389,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
         <div><h1>{t.pages[page][0]}</h1><p>{t.pages[page][1]}</p></div>
         <div className="page-actions">
           <span className="date">{dateFormat(now, lang)}</span>
+          <button className="icon-button layout-button" onClick={() => setLayoutOpen(true)} aria-label={t.navLayout.button} title={t.navLayout.button}><LayoutPanelLeft size={18}/></button>
           {DATA_PAGES.includes(page) && <>
           <button className="button" onClick={exportData} disabled={exporting}><FileSpreadsheet size={16}/>{t.exportCsv}</button>
           <button className="button primary" onClick={refresh} disabled={refreshing}><RefreshCw size={16} className={refreshing ? 'spin' : ''}/>{t.refresh}</button>
@@ -581,6 +593,8 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
     </main>
 
     {toast && <div className="toast" role="status"><Check size={16}/>{toast}<button onClick={() => setToast('')} aria-label={t.close}><X size={14}/></button></div>}
+    {layoutOpen && <NavLayoutDialog mode={navMode} hide={navHide} onClose={() => setLayoutOpen(false)}
+      onMode={m => { vt(() => setNavMode(m)); savePrefs({ nav: m }); }} onHide={v => { setNavHide(v); savePrefs({ navHide: v }); }}/>}
   </div></TooltipProvider></I18n.Provider>;
 }
 

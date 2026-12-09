@@ -49,3 +49,7 @@ export type NtfyPriority = 'min' | 'low' | 'default' | 'high' | 'urgent';
 
 /** How the readings over time are drawn (chosen by each user). */
 export type ChartStyle = 'lines' | 'stripes' | 'skyline' | 'ocean' | 'equalizer' | 'bubbles' | 'burst';
+
+export type NavMode = 'side' | 'side-end' | 'rail' | 'top' | 'dock';
+export const navModes: NavMode[] = ['side', 'side-end', 'rail', 'top', 'dock'];
+export const isNavMode = (v: unknown): v is NavMode => navModes.includes(v as NavMode);
