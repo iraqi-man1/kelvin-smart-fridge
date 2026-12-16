@@ -48,7 +48,7 @@ export function readingChart(data: Reading[], metric: Metric, settings: Settings
   const { c, g } = canvas();
   title(g, labels.title, labels.sub, rtl);
   if (data.length < 2) return png(c);
-  const color = metricInfo[metric].hex, limit = limitFor(metric, settings);
+  const color = metricInfo[metric].color, limit = limitFor(metric, settings);
   const start = data[0].timestamp, end = fc?.points.at(-1)?.t ?? data.at(-1)!.timestamp;
   const values = [...data.map(r => r[metric]), limit, ...(fc ? fc.points.flatMap(p => [p.lo, p.hi]) : [])];
   const y = yAxis(g, Math.min(...values), Math.max(...values), W, H);

@@ -74,14 +74,14 @@ export const TooltipProvider = Tooltip.Provider;
 type Theme = 'light' | 'dark';
 const storedTheme = (): Theme => {
   try { const v = localStorage.getItem('kelvin-theme'); if (v === 'light' || v === 'dark') return v; } catch {}
-  return 'dark'; // Blueprint: the blue sheet is the default look
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 };
 
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(storedTheme);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0E3A6E' : '#F3F7FB');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0d1117' : '#161b22');
     try { localStorage.setItem('kelvin-theme', theme); } catch {}
   }, [theme]);
   const toggle = useCallback(() => setTheme(t => t === 'dark' ? 'light' : 'dark'), []);
