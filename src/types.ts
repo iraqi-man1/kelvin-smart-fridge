@@ -30,7 +30,7 @@ export type Page = 'overview' | 'energy' | 'sensors' | 'history' | 'alerts' | 'a
   | 'settings' | 'telegram' | 'connect' | 'guide' | 'support' | 'audit';
 export type Lang = 'ar' | 'en' | 'ms';
 /** How the four live readings are drawn on the dashboard (chosen by each user). */
-export type ReadoutStyle = 'cards' | 'gauge' | 'heatmap' | 'tubes' | 'rings' | 'radar' | 'led';
+export type ReadoutStyle = 'cards' | 'gauge' | 'heatmap' | 'tubes' | 'rings' | 'radar' | 'led' | 'twin';
 export type Currency = 'MYR' | 'USD' | 'IQD';
 
 export type TelegramConfig = {

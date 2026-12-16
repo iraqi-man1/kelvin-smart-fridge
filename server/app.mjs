@@ -26,6 +26,7 @@ export async function createApp({ dataDir, readingsFile, databaseUrl, serverless
   let readings = serverless ? [] : await store.recentReadings(2000);
   const settingsIO = key => ({ load: () => store.getSetting(key), save: value => store.setSetting(key, value) });
   const alerts = createAlerts({ ...settingsIO('alerts'), loadState: () => store.getSetting('alerts_state'), saveState: s => store.setSetting('alerts_state', s) });
+  let lastDemoAlert = 0; // the simulated-fault alert, at most once every 15 seconds
   const mailer = createMailer();
   log(`[email] ${mailer.configured ? 'sending is set up' : 'not set up (two-step sign-in stays off)'}`);
   const security = createSecurity({ store, mailer });
@@ -347,6 +348,16 @@ export async function createApp({ dataDir, readingsFile, databaseUrl, serverless
             vaultKey: Boolean(process.env.VAULT_KEY),
           },
         });
+      }
+      // Demo mode's "simulate a fault": sends the alert, marked as a simulation, to the phone.
+      if (p === '/api/alerts/demo') {
+        if (!allowed('manage')) return forbidden();
+        if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return reply(405, { error: 'Method not allowed.' }); }
+        if (!req.headers.origin || foreignOrigin(req)) return reply(403, { error: 'Same-origin requests only.' });
+        if (Date.now() - lastDemoAlert < 15000) return reply(429, { error: 'Wait a few seconds between simulations.' });
+        lastDemoAlert = Date.now();
+        try { return reply(200, { sent: await alerts.demo((await jsonBody(req)).values) }); }
+        catch (error) { return reply(error instanceof TooLarge ? 413 : 400, { error: error instanceof TooLarge ? 'Payload too large.' : 'bad-request' }); }
       }
       if (p === '/api/alerts' || p === '/api/alerts/test') {
         // Telegram holds the bot token and chat: admins only.

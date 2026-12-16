@@ -100,3 +100,19 @@ test('ntfy works on its own, and a failing channel does not stop the other', asy
   await alerts.test('ntfy');
   assert.deepEqual(sent.at(-1).body.tags, ['test_tube', 'kelvin']);
 });
+
+test('a simulated fault sends one marked message for the readings over their limits', async () => {
+  const sent = [];
+  const alerts = createAlerts({
+    load: async () => ({ token: 't', chatId: 'c', lang: 'en' }), save: async () => {},
+    fetchImpl: async (url, init) => { sent.push(JSON.parse(init.body).text); return { ok: true }; },
+  });
+  assert.deepEqual(await alerts.demo({ temperature: 20, humidity: 50 }), []);
+  assert.equal(sent.length, 0);
+  assert.deepEqual(await alerts.demo({ temperature: 38, humidity: 84, eco2: 600 }), ['telegram']);
+  assert.equal(sent.length, 1);
+  assert.match(sent[0], /simulated fault/);
+  assert.match(sent[0], /Temperature rose above the limit/);
+  assert.match(sent[0], /Humidity rose above the limit/);
+  assert.doesNotMatch(sent[0], /eCO2/);
+});
