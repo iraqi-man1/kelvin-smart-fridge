@@ -18,12 +18,14 @@ export const defaults: Settings = {
   parts: ['esp32', 'wifi', 'board', 'dht11', 'ccs811', 'oled'],
 };
 
-// Series colours are checked for colour-vision separation; identity is also carried by labels.
-export const metricInfo: Record<Metric, { unit: string; color: string; sensor: string; max: number; digits: number }> = {
-  temperature: { unit: '°C', color: '#d9480f', sensor: 'DHT11', max: 50, digits: 1 },
-  humidity: { unit: '%', color: '#1c7ed6', sensor: 'DHT11', max: 100, digits: 1 },
-  eco2: { unit: 'ppm', color: '#0ca678', sensor: 'CCS811', max: 2000, digits: 0 },
-  tvoc: { unit: 'ppb', color: '#c2255c', sensor: 'CCS811', max: 1000, digits: 0 },
+// Series colours come from the theme (Blueprint: --m-* in styles.css), so they suit both the blue
+// sheet and the paper theme; identity is also carried by labels. `hex` is the paper colour, for
+// pictures drawn outside the page (the Excel charts), where CSS variables do not exist.
+export const metricInfo: Record<Metric, { unit: string; color: string; hex: string; sensor: string; max: number; digits: number }> = {
+  temperature: { unit: '°C', color: 'var(--m-temperature)', hex: '#d9480f', sensor: 'DHT11', max: 50, digits: 1 },
+  humidity: { unit: '%', color: 'var(--m-humidity)', hex: '#1c7ed6', sensor: 'DHT11', max: 100, digits: 1 },
+  eco2: { unit: 'ppm', color: 'var(--m-eco2)', hex: '#0ca678', sensor: 'CCS811', max: 2000, digits: 0 },
+  tvoc: { unit: 'ppb', color: 'var(--m-tvoc)', hex: '#c2255c', sensor: 'CCS811', max: 1000, digits: 0 },
 };
 
 /** The top of a metric's scale: the sensor's range, stretched when the value or the limit goes past it. */
