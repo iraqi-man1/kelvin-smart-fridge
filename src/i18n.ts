@@ -10,6 +10,7 @@ const en = {
   langName: 'English',
   tagline: 'Smart fridge monitor',
   nav: { overview: 'Overview', energy: 'Energy', sensors: 'Sensors', history: 'Readings log', alerts: 'Alerts', account: 'My account', users: 'Users', system: 'How it works', settings: 'Settings', telegram: 'Alert channels', connect: 'Connect device', guide: 'User guide', support: 'IT support', audit: 'Security log' } as Record<Page, string>,
+  a11y: { unread: (n: number) => `${n} unread`, measure: 'Measure', user: 'User', actions: 'Actions', scrollTable: 'Table, scroll sideways for more' },
   pages: {
     audit: ['Security log', 'Who signed in, from where, and every change an admin made. Admins only.'],
     overview: ['Overview', 'Current readings and how they moved over the selected period.'],
@@ -439,6 +440,7 @@ const ar: Dict = {
   langName: 'العربية',
   tagline: 'مراقبة الثلاجة الذكية',
   nav: { overview: 'نظرة عامة', energy: 'الطاقة', sensors: 'الحساسات', history: 'سجل القراءات', alerts: 'التنبيهات', account: 'حسابي', users: 'المستخدمون', system: 'كيف يعمل النظام', settings: 'الإعدادات', telegram: 'قنوات التنبيه', connect: 'ربط الجهاز', guide: 'دليل الاستخدام', support: 'الدعم الفني', audit: 'سجل الأمان' },
+  a11y: { unread: n => `${n} غير مقروء`, measure: 'المقياس', user: 'المستخدم', actions: 'إجراءات', scrollTable: 'جدول، مرّر جانبياً للمزيد' },
   pages: {
     audit: ['سجل الأمان', 'منو دخل ومن وين، وكل تغيير سواه المدير. للمدير فقط.'],
     overview: ['نظرة عامة', 'القراءات الحالية واتجاهها خلال الفترة المحددة.'],
@@ -866,6 +868,7 @@ const ms: Dict = {
   langName: 'Bahasa Melayu',
   tagline: 'Pemantau peti sejuk pintar',
   nav: { overview: 'Gambaran', energy: 'Tenaga', sensors: 'Penderia', history: 'Log bacaan', alerts: 'Amaran', account: 'Akaun saya', users: 'Pengguna', system: 'Cara ia berfungsi', settings: 'Tetapan', telegram: 'Saluran amaran', connect: 'Sambung peranti', guide: 'Panduan pengguna', support: 'Sokongan IT', audit: 'Log keselamatan' },
+  a11y: { unread: n => `${n} belum dibaca`, measure: 'Ukuran', user: 'Pengguna', actions: 'Tindakan', scrollTable: 'Jadual, tatal ke sisi untuk lagi' },
   pages: {
     audit: ['Log keselamatan', 'Siapa log masuk, dari mana, dan setiap perubahan oleh pentadbir. Pentadbir sahaja.'],
     overview: ['Gambaran keseluruhan', 'Bacaan semasa dan arah alirannya dalam tempoh yang dipilih.'],

@@ -162,7 +162,7 @@ export function EnergyPage({ readings, settings, now, onSettings }: Props) {
           <div><h2>{t.e.breakdown}</h2><p>{t.e.breakdownSub(e.day.hours.toFixed(1), e.day.sends.toLocaleString('en-US'))}</p></div>
           <button className="button" onClick={onSettings}><Settings2 size={16}/>{t.e.editParts}</button>
         </header>
-        <div className="table-scroll"><table className="breakdown">
+        <div className="table-scroll" tabIndex={0} role="region" aria-label={t.a11y.scrollTable}><table className="breakdown">
           <thead><tr>
             <th>{t.e.part}</th><th>{t.e.when}</th><th className="num">{t.e.now} <span dir="ltr">(mA)</span></th>
             <th className="num">{t.e.avg} <span dir="ltr">(mA)</span></th><th className="num">{amps ? t.e.charge : t.e.energy} <span dir="ltr">({amps ? 'mAh' : 'Wh'})</span></th><th className="share-col">{t.e.share}</th>

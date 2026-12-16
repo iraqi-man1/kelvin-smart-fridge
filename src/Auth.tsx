@@ -156,11 +156,11 @@ export function AuthScreen({ onSignedIn, setLang, notice, app, student }: Props)
   return <TooltipProvider delayDuration={300}><div className="auth-page">
     {/* Phones and iPads: one top bar with the name and the language/theme buttons. */}
     <header className="auth-mhead">{brand}{tools}</header>
-    <section className="auth-stage">
+    <section className="auth-stage" aria-labelledby="auth-headline">
       {brand}
       <div className="auth-copy">
         <p className="auth-eyebrow enter" style={{ '--i': 0 } as CSSProperties}>{a.eyebrow}</p>
-        <h1 className="enter" style={{ '--i': 1 } as CSSProperties}>{a.headline}</h1>
+        <h1 id="auth-headline" className="enter" style={{ '--i': 1 } as CSSProperties}>{a.headline}</h1>
         <p className="auth-fact enter" style={{ '--i': 2 } as CSSProperties}>{a.fact}</p>
       </div>
       <div className="auth-product enter" style={{ '--i': 3 } as CSSProperties}>

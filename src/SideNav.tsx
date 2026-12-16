@@ -55,8 +55,8 @@ export function SideNav({ page, admin, unread, onGo, flat, magnify }: { page: Pa
 
   if (flat) return <nav ref={box} className={`side-nav nav-flat-wrap ${magnify ? 'magnify' : ''}`} aria-label={t.navGroups.label} onPointerMove={swell} onPointerLeave={rest}>
     <span className="nav-pill" aria-hidden="true"/>
-    {groups.map((g, gi) => <div key={g.id} className="nav-flat-group" role="group" aria-label={t.navGroups[g.id]} data-first={gi === 0 || undefined}>{g.items.map(([id, Icon]) => <button key={id} onClick={() => onGo(id)} className={`nav-flat ${page === id ? 'active' : ''}`} aria-current={page === id ? 'page' : undefined} aria-label={t.nav[id]} title={t.nav[id]}>
-      <Icon size={18}/><span>{t.nav[id]}</span>{id === 'alerts' && unread > 0 && <span className="nav-count">{unread}</span>}
+    {groups.map((g, gi) => <div key={g.id} className="nav-flat-group" role="group" aria-label={t.navGroups[g.id]} data-first={gi === 0 || undefined}>{g.items.map(([id, Icon]) => <button key={id} onClick={() => onGo(id)} className={`nav-flat ${page === id ? 'active' : ''}`} aria-current={page === id ? 'page' : undefined} aria-label={id === 'alerts' && unread > 0 ? `${t.nav[id]}, ${t.a11y.unread(unread)}` : t.nav[id]} title={t.nav[id]}>
+      <Icon size={18}/><span>{t.nav[id]}</span>{id === 'alerts' && unread > 0 && <NavCount n={unread}/>}
     </button>)}</div>)}
   </nav>;
 
@@ -66,14 +66,20 @@ export function SideNav({ page, admin, unread, onGo, flat, magnify }: { page: Pa
     return <div key={g.id} className={`nav-tree ${isOpen ? 'open' : ''} ${holding === g.id ? 'holding' : ''}`}>
       <button className="nav-item nav-head" aria-expanded={isOpen} aria-controls={`nav-${g.id}`} onClick={() => toggle(g.id)}>
         <g.icon size={18}/><span>{t.navGroups[g.id]}</span>
-        {!isOpen && count > 0 && <span className="nav-count">{count}</span>}
+        {!isOpen && count > 0 && <NavCount n={count}/>}
         <ChevronDown size={16} className="nav-chevron"/>
       </button>
       <ul id={`nav-${g.id}`} className="nav-branch" hidden={!isOpen}>{g.items.map(([id, Icon]) => <li key={id}>
         <button onClick={() => onGo(id)} className={`nav-item nav-sub ${page === id ? 'active' : ''}`} aria-current={page === id ? 'page' : undefined}>
-          <Icon size={16}/><span>{t.nav[id]}</span>{id === 'alerts' && unread > 0 && <span className="nav-count">{unread}</span>}
+          <Icon size={16}/><span>{t.nav[id]}</span>{id === 'alerts' && unread > 0 && <NavCount n={unread}/>}
         </button>
       </li>)}</ul>
     </div>;
   })}</nav>;
+}
+
+/** The unread badge: screen readers hear "Alerts, 1 unread", not "Alerts1". */
+function NavCount({ n }: { n: number }) {
+  const { t } = useT();
+  return <span className="nav-count"><span aria-hidden="true">{n}</span><span className="sr-only">, {t.a11y.unread(n)}</span></span>;
 }

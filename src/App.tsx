@@ -267,7 +267,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
         <label className="search-field"><Search size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder={t.table.search} aria-label={t.table.searchAria}/></label>
         <SelectField label={t.table.filter} value={filter} onChange={setFilter} options={[['all', t.table.fAll], ['normal', t.table.fNormal], ['alerts', t.table.fAlerts]]}/>
       </div>}
-      <div className="table-scroll"><table>
+      <div className="table-scroll" tabIndex={0} role="region" aria-label={t.a11y.scrollTable}><table>
         <thead><tr><th>{t.table.time}</th>{metrics.map(m => <th key={m} className="num">{t.metric[m].short} <span dir="ltr">({metricInfo[m].unit})</span></th>)}<th>{t.table.state}</th></tr></thead>
         <tbody>{rows.map(r => <tr key={r.id}>
           <td className="mono"><span dir="ltr">{timeFormat(r.timestamp)}</span></td>
@@ -333,7 +333,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
   const todayPanel = <section className="panel today-panel">
     <header className="panel-head"><div><h2>{t.today.title}</h2><p>{t.today.since(today.length.toLocaleString('en-US'))}</p></div></header>
     <table className="compact">
-      <thead><tr><th/><th className="num">{t.today.min}</th><th className="num">{t.today.avg}</th><th className="num">{t.today.max}</th></tr></thead>
+      <thead><tr><th><span className="sr-only">{t.a11y.measure}</span></th><th className="num">{t.today.min}</th><th className="num">{t.today.avg}</th><th className="num">{t.today.max}</th></tr></thead>
       <tbody>{metrics.map(m => {
         const vals = today.map(r => r[m]);
         const cell = (n?: number) => <td className="num"><span dir="ltr">{fmt(m, n)}</span></td>;
@@ -576,8 +576,8 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
       </section></div>}
 
       {page === 'guide' && <div className="grid"><section className="panel span-all form-page">
-      <ol className="guide-list">{t.guideSteps.map(s => <li key={s.h}><h3>{s.h}</h3><p>{s.p}</p></li>)}</ol>
-      <h3 className="sub-head">{t.guideDocs}</h3>
+      <ol className="guide-list">{t.guideSteps.map(s => <li key={s.h}><h2>{s.h}</h2><p>{s.p}</p></li>)}</ol>
+      <h2 className="sub-head">{t.guideDocs}</h2>
       <div className="doc-links">
         <a className="doc-link" href="https://learn.adafruit.com/dht" target="_blank" rel="noreferrer">DHT11 — Adafruit<ExternalLink size={14}/></a>
         <a className="doc-link" href="https://learn.adafruit.com/adafruit-ccs811-air-quality-sensor" target="_blank" rel="noreferrer">CCS811 — Adafruit<ExternalLink size={14}/></a>
