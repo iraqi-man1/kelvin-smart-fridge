@@ -310,7 +310,7 @@ export function ConnectGuide({ apiUrl, user, onShowLive, notify }: Props) {
 
     <section className="step-body" aria-live="polite">
       <p className="step-count">{c.stepOf(step + 1, c.steps.length)}</p>
-      <h3>{c.steps[step]}</h3>
+      <h2>{c.steps[step]}</h2>
 
       {step === 0 && <>
         <p>{c.needIntro}</p>

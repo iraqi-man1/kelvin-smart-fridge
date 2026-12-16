@@ -161,8 +161,8 @@ export function UsersPage({ me, notify }: { me: User; notify: (m: string) => voi
 
     <section className="panel span-all">
       <header className="panel-head"><div><h2>{u.list}</h2><p>{users.length}</p></div></header>
-      <div className="table-scroll"><table className="users-table">
-        <thead><tr><th/><th>{t.auth.email}</th><th>{u.role}</th><th>{u.pwCol}</th><th>{u.joined}</th><th/></tr></thead>
+      <div className="table-scroll" tabIndex={0} role="region" aria-label={t.a11y.scrollTable}><table className="users-table">
+        <thead><tr><th>{t.a11y.user}</th><th>{t.auth.email}</th><th>{u.role}</th><th>{u.pwCol}</th><th>{u.joined}</th><th><span className="sr-only">{t.a11y.actions}</span></th></tr></thead>
         <tbody>{users.map(x => <tr key={x.id}>
           <td><span className="user-cell"><Avatar user={x} size={32}/><span><b>{x.name}</b>{x.id === me.id && <small className="you-tag">{u.you}</small>}</span></span></td>
           <td><Secret label={t.auth.email}>{x.email}</Secret>{x.otpEmail && <span className="otp-tag" title={u.twoStep}><ShieldCheck size={14}/></span>}</td>

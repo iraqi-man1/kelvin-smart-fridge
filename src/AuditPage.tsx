@@ -68,7 +68,7 @@ export function AuditPage() {
   return <div className="grid">
     {vaultKey === false && <section className="panel span-all audit-advice" role="note">
       <ShieldAlert size={20}/>
-      <div><h3>{a.vaultTitle}</h3><p>{a.vaultText}</p></div>
+      <div><h2>{a.vaultTitle}</h2><p>{a.vaultText}</p></div>
     </section>}
 
     <section className="panel span-all audit-cards" aria-label={a.summary}>
@@ -87,7 +87,7 @@ export function AuditPage() {
         <label className="search-field"><Search size={15}/><input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={a.search} aria-label={a.search}/></label>
       </div>
       {error && <p className="form-error" role="alert">{error}</p>}
-      <div className="table-scroll"><table className="audit-table">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label={t.a11y.scrollTable}><table className="audit-table">
         <thead><tr><th>{a.cols.when}</th><th>{a.cols.what}</th><th>{a.cols.who}</th><th>{a.cols.detail}</th><th>{a.cols.from}</th></tr></thead>
         <tbody>{visible.slice(0, shown).map(e => <tr key={e.id} className={WARN.has(e.action) ? 'warn' : ''}>
           <td className="nowrap" data-label={a.cols.when}><div><span>{dateFormat(e.at, lang)}</span> <span className="mono muted" dir="ltr">{timeFormat(e.at)}</span></div></td>

@@ -147,7 +147,7 @@ function GaugeDial({ row }: { row: Row }) {
   const at = (frac: number) => G_START + frac * G_SWEEP;
   const needle = at(p);
   const lit = row.over ? 'var(--alert)' : row.color;
-  return <svg className="gauge" viewBox="0 0 200 176" role="img" aria-label={reading(row)}>
+  return <svg className="gauge" viewBox="0 0 200 180" role="img" aria-label={reading(row)}>
     <path className="gauge-track" d={arcPath(cx, cy, R, G_START, G_START + G_SWEEP)}/>
     {row.limitAt < 1 && <path className="gauge-zone" d={arcPath(cx, cy, R, at(row.limitAt), G_START + G_SWEEP)}/>}
     <path className="gauge-fill" d={arcPath(cx, cy, R, G_START, G_START + G_SWEEP)} pathLength={100} stroke={lit}
@@ -168,8 +168,8 @@ function GaugeDial({ row }: { row: Row }) {
       <path d={`M${cx},${cy - 71} L${cx + 3.4},${cy} L${cx},${cy + 13} L${cx - 3.4},${cy} Z`} fill={row.over ? 'var(--alert)' : 'var(--ink)'}/>
     </g>
     <circle className="gauge-hub" cx={cx} cy={cy} r="8"/><circle cx={cx} cy={cy} r="2.6" fill={row.over ? 'var(--alert)' : 'var(--ink)'}/>
-    <text className={`gauge-value mono ${row.over ? 'over' : ''}`} x={cx} y="136" textAnchor="middle">{row.text}</text>
-    <text className="gauge-unit" x={cx} y="152" textAnchor="middle">{row.unit}</text>
+    <text className={`gauge-value mono ${row.over ? 'over' : ''}`} x={cx} y="162" textAnchor="middle">{row.text}</text>
+    <text className="gauge-unit" x={cx} y="176" textAnchor="middle">{row.unit}</text>
   </svg>;
 }
 

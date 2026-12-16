@@ -26,7 +26,7 @@ import { EnergyPage, useEnergy } from './Energy';
 import { downloadExcel } from './excel';
 import { dictionaries, I18n, langs } from './i18n';
 import { parts } from './power';
-import { Secret, SecretInput, Segmented, SelectField, SwitchField, ThemeToggle, TooltipProvider, useTheme } from './ui';
+import { Secret, SecretInput, Segmented, SelectField, SwitchField, ThemeToggle, Tip, TooltipProvider, useTheme } from './ui';
 import { isNavMode, type NavMode } from './types';
 import type { ChartStyle, Lang, Metric, NtfyPriority, Page, ReadoutStyle, Reading, Settings, TelegramConfig } from './types';
 
@@ -258,7 +258,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
 
   function readingTable() {
     const full = page === 'history';
-    return <section className={`panel readings-panel ${full ? 'span-all' : 'span-2'}`}>
+    return <section className="panel readings-panel span-all">
       <header className="panel-head">
         <div><h2>{full ? t.table.all : t.table.latest}</h2><p>{full ? t.table.count(filteredReadings.length) : t.table.lastOf(rows.length, readings.length)}</p></div>
         {!full && <button className="text-button" onClick={() => navigate('history')}>{t.table.viewLog}<Forward size={15}/></button>}
@@ -267,7 +267,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
         <label className="search-field"><Search size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder={t.table.search} aria-label={t.table.searchAria}/></label>
         <SelectField label={t.table.filter} value={filter} onChange={setFilter} options={[['all', t.table.fAll], ['normal', t.table.fNormal], ['alerts', t.table.fAlerts]]}/>
       </div>}
-      <div className="table-scroll"><table>
+      <div className="table-scroll" tabIndex={0} role="region" aria-label={t.a11y.scrollTable}><table>
         <thead><tr><th>{t.table.time}</th>{metrics.map(m => <th key={m} className="num">{t.metric[m].short} <span dir="ltr">({metricInfo[m].unit})</span></th>)}<th>{t.table.state}</th></tr></thead>
         <tbody>{rows.map(r => <tr key={r.id}>
           <td className="mono"><span dir="ltr">{timeFormat(r.timestamp)}</span></td>
@@ -333,7 +333,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
   const todayPanel = <section className="panel today-panel">
     <header className="panel-head"><div><h2>{t.today.title}</h2><p>{t.today.since(today.length.toLocaleString('en-US'))}</p></div></header>
     <table className="compact">
-      <thead><tr><th/><th className="num">{t.today.min}</th><th className="num">{t.today.avg}</th><th className="num">{t.today.max}</th></tr></thead>
+      <thead><tr><th><span className="sr-only">{t.a11y.measure}</span></th><th className="num">{t.today.min}</th><th className="num">{t.today.avg}</th><th className="num">{t.today.max}</th></tr></thead>
       <tbody>{metrics.map(m => {
         const vals = today.map(r => r[m]);
         const cell = (n?: number) => <td className="num"><span dir="ltr">{fmt(m, n)}</span></td>;
@@ -369,7 +369,8 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
       <div className="nav-group nav-bottom">
         <button className={`nav-item ${page === 'settings' ? 'active' : ''}`} onClick={openSettings} aria-current={page === 'settings' ? 'page' : undefined}><Settings2 size={18}/><span>{t.settings}</span></button>
         <button className="nav-item" onClick={toggleTheme}>{theme === 'dark' ? <Sun size={18}/> : <Moon size={18}/>}<span>{theme === 'dark' ? t.lightMode : t.darkMode}</span></button>
-        <button className="nav-item" onClick={() => { setMobileNav(false); onLock(); }}><Lock size={18}/><span>{t.lock.now}</span><kbd className="nav-kbd" dir="ltr">Ctrl ⇧ L</kbd></button>
+        {/* The shortcut sits in a tooltip: beside the label it squeezed "Lock screen" into "Lock scre…". */}
+        <Tip text={`${t.lock.now} · Ctrl ⇧ L`}><button className="nav-item" aria-keyshortcuts="Control+Shift+L" onClick={() => { setMobileNav(false); onLock(); }}><Lock size={18}/><span>{t.lock.now}</span></button></Tip>
       </div>
       <button className={`user-chip ${page === 'account' ? 'active' : ''}`} onClick={() => navigate('account')} aria-current={page === 'account' ? 'page' : undefined}>
         <Avatar user={user} size={34}/>
@@ -414,7 +415,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
 
       {(page === 'overview' || page === 'sensors') && readouts}
 
-      {page === 'overview' && <div className="grid">{chart}{device}{energySummary}{readingTable()}{todayPanel}</div>}
+      {page === 'overview' && <div className="grid">{chart}<div className="side-stack">{device}{todayPanel}</div>{energySummary}{readingTable()}</div>}
 
       {page === 'energy' && <EnergyPage readings={readings} settings={settings} now={now} onSettings={openSettings}/>}
 
@@ -575,8 +576,8 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
       </section></div>}
 
       {page === 'guide' && <div className="grid"><section className="panel span-all form-page">
-      <ol className="guide-list">{t.guideSteps.map(s => <li key={s.h}><h3>{s.h}</h3><p>{s.p}</p></li>)}</ol>
-      <h3 className="sub-head">{t.guideDocs}</h3>
+      <ol className="guide-list">{t.guideSteps.map(s => <li key={s.h}><h2>{s.h}</h2><p>{s.p}</p></li>)}</ol>
+      <h2 className="sub-head">{t.guideDocs}</h2>
       <div className="doc-links">
         <a className="doc-link" href="https://learn.adafruit.com/dht" target="_blank" rel="noreferrer">DHT11 — Adafruit<ExternalLink size={14}/></a>
         <a className="doc-link" href="https://learn.adafruit.com/adafruit-ccs811-air-quality-sensor" target="_blank" rel="noreferrer">CCS811 — Adafruit<ExternalLink size={14}/></a>

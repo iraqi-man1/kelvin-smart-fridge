@@ -12,7 +12,7 @@ type Info = {
 function Node({ icon, title, sub, status, ok, id }: { icon: ReactNode; title: string; sub: string; status: string; ok: boolean; id: string }) {
   return <article className={`sys-node sys-${id}`}>
     <span className="sys-icon" aria-hidden="true">{icon}</span>
-    <h3>{title}</h3>
+    <h2>{title}</h2>
     <p className="sys-sub">{sub}</p>
     <p className={`sys-status ${ok ? 'ok' : 'off'}`}><i aria-hidden="true"/>{status}</p>
   </article>;
