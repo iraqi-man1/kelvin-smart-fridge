@@ -1510,3 +1510,185 @@ button.val-row.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(-
   .nav-top .user-chip, .nav-dock .user-chip { flex: none; width: 40px; height: 40px; padding: 0; justify-content: center; }
   .nav-top .user-chip > :first-child, .nav-dock .user-chip > :first-child { flex: none; }
 }
+
+/* ======================================================= showcase features ==== */
+
+/* Fault simulation (demo mode) */
+.sim-panel { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 12px 16px; background: var(--surface); border: 1px dashed var(--line-3); border-radius: var(--radius); }
+.sim-icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--caution-soft); color: var(--caution); }
+.sim-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sim-body .muted { font-size: 13px; }
+.sim-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sim-panel.running { border-style: solid; border-color: var(--alert-line); background: var(--alert-soft); }
+.sim-panel.running .sim-icon { background: var(--alert); color: #fff; animation: sim-beat 1s ease-in-out infinite; }
+.sim-panel.recover .sim-icon { background: var(--ok); animation: none; }
+.sim-phase { font-size: 13px; color: var(--ink-2); }
+.sim-track { display: block; height: 6px; margin-top: 4px; border-radius: 3px; background: var(--track); overflow: hidden; }
+.sim-track i { display: block; height: 100%; background: var(--alert); border-radius: inherit; transition: width .9s linear; }
+.sim-panel.recover .sim-track i { background: var(--ok); }
+@keyframes sim-beat { 50% { transform: scale(1.12); box-shadow: 0 0 0 6px color-mix(in srgb, var(--alert) 20%, transparent); } }
+@media (max-width: 760px) { .sim-panel { flex-wrap: wrap; } .sim-actions { width: 100%; } .sim-actions .button { flex: 1; justify-content: center; } }
+
+/* A glow over the readouts when a new reading lands */
+.readouts.pulse-a > *, .readouts.pulse-b > * { position: relative; }
+.readouts.pulse-a > * { animation: reading-pulse-a .9s ease-out; }
+.readouts.pulse-b > * { animation: reading-pulse-b .9s ease-out; }
+@keyframes reading-pulse-a { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--focus) 45%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+@keyframes reading-pulse-b { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--focus) 45%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+
+/* Fridge twin */
+.readouts.v-twin { grid-template-columns: 1fr; }
+.twin-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.twin-stage { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: 28px; align-items: center; }
+.twin-svg { width: 100%; height: auto; display: block; }
+.twin-body { fill: var(--surface-2); stroke: var(--line-3); stroke-width: 2; }
+.twin-inner { transition: fill .8s; }
+.twin-seal { fill: none; stroke: var(--line-3); stroke-width: 3; }
+.twin-handle, .twin-foot { fill: var(--line-3); }
+.twin-shelf rect { fill: rgba(255, 255, 255, .7); stroke: rgba(0, 0, 0, .08); }
+.twin-air path { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 2; stroke-dasharray: 10 14; animation: twin-air 4s linear infinite; }
+.twin-gas { transition: opacity .8s; }
+.twin-gas.over ellipse { animation: twin-haze 3s ease-in-out infinite alternate; }
+.twin-bubble { fill: #8fbf5a; opacity: .7; animation: twin-rise 3.2s ease-in infinite; }
+.twin-frost { transition: opacity .8s; }
+.twin-frost path { stroke: #fff; stroke-width: 1.6; stroke-linecap: round; }
+.twin-drop { fill: rgba(80, 150, 230, .55); animation: twin-drip 3s ease-in infinite; }
+.twin-sensor rect { fill: #1d2b3a; }
+.twin-sensor text { fill: #cfe3f7; font: 600 8px var(--mono, monospace); }
+.twin-led { fill: #40c057; animation: twin-led 1.4s steps(2) infinite; }
+.twin-legend { list-style: none; display: grid; gap: 10px; }
+.twin-legend li { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; column-gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); }
+.twin-legend li .swatch { align-self: center; }
+.twin-legend b { font-size: 20px; }
+.twin-legend small { font-size: 12px; color: var(--ink-3); }
+.twin-effect { grid-column: 2 / -1; font-size: 12.5px; color: var(--ink-3); }
+.twin-legend li.over { border-color: var(--alert-line); background: var(--alert-soft); }
+.twin-legend li.over b { color: var(--alert); }
+.twin-hint { margin-top: 12px; font-size: 13px; color: var(--ink-3); }
+@keyframes twin-air { to { stroke-dashoffset: -48; } }
+@keyframes twin-haze { to { transform: translateY(-8px); opacity: .8; } }
+@keyframes twin-rise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .8; } 100% { transform: translateY(-150px); opacity: 0; } }
+@keyframes twin-drip { 0%, 60% { transform: translateY(0); } 100% { transform: translateY(10px); opacity: .2; } }
+@keyframes twin-led { 50% { opacity: .25; } }
+@media (max-width: 760px) { .twin-stage { grid-template-columns: 1fr; } .twin-svg { max-width: 300px; margin: 0 auto; } }
+
+/* Food-risk outlook */
+.outlook-headline { display: flex; align-items: center; gap: 10px; margin: 4px 0 14px; font-size: 17px; font-weight: 600; }
+.outlook-panel.safe .outlook-headline svg { color: var(--ok); }
+.outlook-panel.watch .outlook-headline svg { color: var(--caution); }
+.outlook-panel.danger { border-color: var(--alert-line); }
+.outlook-panel.danger .outlook-headline { color: var(--alert-ink); }
+.outlook-panel.danger .outlook-headline svg { color: var(--alert); animation: sim-beat 1.2s ease-in-out infinite; border-radius: 50%; }
+.outlook-list { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.outlook-list li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); min-width: 0; }
+.outlook-list li > div { display: flex; flex-direction: column; min-width: 0; }
+.outlook-list b { font-size: 13.5px; }
+.risk-state { font-size: 12.5px; color: var(--ink-2); }
+.risk.over, .risk.soon { border-color: var(--alert-line); background: var(--alert-soft); }
+.risk.over .risk-state, .risk.soon .risk-state { color: var(--alert-ink); font-weight: 600; }
+.risk.later .risk-state { color: var(--caution); }
+.risk-ring { flex: none; width: 40px; height: 40px; transform: rotate(-90deg); }
+.risk-track { fill: none; stroke: var(--track); stroke-width: 5; }
+.risk-fill { fill: none; stroke: var(--caution); stroke-width: 5; stroke-linecap: round; transition: stroke-dasharray .8s; }
+.risk.over .risk-fill, .risk.soon .risk-fill { stroke: var(--alert); }
+.outlook-panel .footnote { margin-top: 10px; }
+@media (max-width: 1240px) { .outlook-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .outlook-list { grid-template-columns: 1fr; } }
+
+/* Tracing one reading through the system diagram */
+.sys-trace { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.sys-trace-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; counter-reset: trace; }
+.sys-trace-steps li { counter-increment: trace; padding: 3px 10px; border-radius: 999px; font-size: 12px; color: var(--ink-3); background: var(--surface-2); border: 1px solid var(--line); transition: background .3s, color .3s, border-color .3s; }
+.sys-trace-steps li::before { content: counter(trace) '. '; }
+.sys-trace-steps li.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.sys-trace-steps li.done { color: color-mix(in srgb, var(--ok) 80%, var(--ink)); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.sys-packet { position: absolute; top: -4px; inset-inline-start: -10px; width: 10px; height: 10px; border-radius: 50%; background: var(--power); box-shadow: 0 0 10px 3px color-mix(in srgb, var(--power) 60%, transparent); opacity: 0; }
+.sys-link.vertical .sys-packet { left: -4px; top: -10px; }
+.sys-diagram.t0 .sys-packet { animation: packet-a .7s ease-in-out var(--d); }
+.sys-diagram.t1 .sys-packet { animation: packet-b .7s ease-in-out var(--d); }
+.sys-diagram.t0 .sys-link.vertical .sys-packet { animation-name: packet-down-a; }
+.sys-diagram.t1 .sys-link.vertical .sys-packet { animation-name: packet-down-b; }
+.sys-diagram.t0 .sys-node { animation: node-hit-a .9s ease-out calc(var(--d) + .55s); }
+.sys-diagram.t1 .sys-node { animation: node-hit-b .9s ease-out calc(var(--d) + .55s); }
+.sys-diagram.tracing .sys-sensors { animation-delay: 0s; }
+@keyframes packet-a { 0% { opacity: 1; inset-inline-start: -10px; } 99% { opacity: 1; inset-inline-start: 100%; } 100% { opacity: 0; inset-inline-start: 100%; } }
+@keyframes packet-b { 0% { opacity: 1; inset-inline-start: -10px; } 99% { opacity: 1; inset-inline-start: 100%; } 100% { opacity: 0; inset-inline-start: 100%; } }
+@keyframes packet-down-a { 0% { opacity: 1; top: -10px; } 99% { opacity: 1; top: 100%; } 100% { opacity: 0; top: 100%; } }
+@keyframes packet-down-b { 0% { opacity: 1; top: -10px; } 99% { opacity: 1; top: 100%; } 100% { opacity: 0; top: 100%; } }
+@keyframes node-hit-a { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--power) 55%, transparent); border-color: var(--power); } 100% { box-shadow: 0 0 0 14px transparent; } }
+@keyframes node-hit-b { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--power) 55%, transparent); border-color: var(--power); } 100% { box-shadow: 0 0 0 14px transparent; } }
+@media (max-width: 900px) {
+  .sys-diagram.t0 .sys-row .sys-link .sys-packet { left: -4px; inset-inline-start: auto; animation-name: packet-down-a; }
+  .sys-diagram.t1 .sys-row .sys-link .sys-packet { left: -4px; inset-inline-start: auto; animation-name: packet-down-b; }
+}
+
+/* Guided tour */
+.tour-layer { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.tour-spot { position: fixed; border-radius: 12px; box-shadow: 0 0 0 9999px var(--scrim); outline: 2px solid var(--focus); transition: top .35s, left .35s, width .35s, height .35s; }
+.tour-card { position: fixed; inset-inline: 0; margin-inline: auto; bottom: auto; top: 50%; width: min(380px, calc(100vw - 24px)); pointer-events: auto; padding: 18px 20px 16px; background: var(--surface); color: var(--ink); border-radius: 12px; box-shadow: 0 18px 50px -12px var(--shadow); border: 1px solid var(--line); transition: top .35s; }
+.tour-card h2 { font-size: 17px; margin: 4px 0 6px; }
+.tour-card p { color: var(--ink-2); font-size: 14px; }
+.tour-count { font-size: 12px; color: var(--ink-3); }
+.tour-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.tour-actions .ghost { margin-inline-end: auto; }
+.tour-start { margin-bottom: 16px; }
+
+/* Presentation mode */
+.present { position: fixed; inset: 0; z-index: 80; display: grid; grid-template-rows: auto 1fr auto; background: var(--bg); color: var(--ink); outline: none; overflow: auto; }
+.present-head { display: flex; align-items: center; gap: 16px; padding: 18px 28px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.present-brand { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+.present-brand img { width: 30px; height: 30px; }
+.present-title { flex: 1; text-align: center; font-size: clamp(20px, 2.6vw, 32px); }
+.present-body { display: grid; align-content: center; padding: clamp(16px, 3vw, 40px); animation: slide-in .55s ease-out; min-height: 0; }
+.present-now { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); }
+.present-num { display: flex; flex-direction: column; gap: 6px; padding: clamp(16px, 2.5vw, 36px); background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: 14px; }
+.present-label { font-size: clamp(16px, 1.6vw, 22px); color: var(--ink-2); font-weight: 600; }
+.present-num strong { font-size: clamp(54px, 8vw, 120px); line-height: 1; font-weight: 700; letter-spacing: -.02em; }
+.present-num strong small { font-size: .32em; margin-inline-start: 8px; color: var(--ink-3); font-weight: 500; }
+.present-limit { font-size: clamp(14px, 1.2vw, 18px); color: var(--ink-3); }
+.present-num.over { border-color: var(--alert-line); border-top-color: var(--alert); background: var(--alert-soft); }
+.present-num.over strong, .present-num.over .present-limit { color: var(--alert); }
+.present-num.over strong { animation: num-beat 1.4s ease-in-out infinite; transform-origin: left center; }
+[dir='rtl'] .present-num.over strong { transform-origin: right center; }
+@keyframes num-beat { 50% { transform: scale(1.04); } }
+.present-body.s-twin .twin-panel { max-width: 1100px; margin: 0 auto; width: 100%; }
+.present-body.s-twin .twin-stage { grid-template-columns: minmax(260px, 46vh) 1fr; }
+.present-body.s-twin .twin-legend b { font-size: clamp(22px, 2.4vw, 34px); }
+.outlook-panel.big { max-width: 1100px; margin: 0 auto; width: 100%; }
+.outlook-panel.big .outlook-headline { font-size: clamp(22px, 2.6vw, 34px); }
+.outlook-panel.big .outlook-list b { font-size: 16px; }
+.present-scan { display: flex; align-items: center; justify-content: center; gap: clamp(20px, 4vw, 60px); flex-wrap: wrap; text-align: start; }
+.present-scan .qr { width: min(300px, 60vw); height: auto; aspect-ratio: 1; border-radius: 14px; background: #fff; padding: 10px; border: 1px solid var(--line); }
+.present-scan h3 { font-size: clamp(24px, 3vw, 40px); margin-bottom: 8px; }
+.present-scan p { font-size: clamp(16px, 1.8vw, 24px); color: var(--accent); }
+.present-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 12px 28px; border-top: 1px solid var(--line); background: var(--surface); }
+.present-foot > div[data-tour] { flex: 1 1 420px; }
+.present-foot .sim-panel { margin: 0; }
+.present-nav { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+.present-dots { display: flex; gap: 6px; }
+.present-dots button { position: relative; width: 34px; height: 8px; border-radius: 4px; background: var(--line-2); overflow: hidden; }
+.present-dots button.on { background: color-mix(in srgb, var(--accent) 35%, var(--line-2)); }
+.present-dots i { position: absolute; inset: 0; background: var(--accent); transform-origin: left; animation: dot-fill linear both; }
+[dir='rtl'] .present-dots i { transform-origin: right; }
+.present-hint { font-size: 12.5px; color: var(--ink-3); }
+@keyframes dot-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes slide-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) {
+  .present-now { grid-template-columns: 1fr 1fr; }
+  .present-head, .present-foot { padding-inline: 14px; }
+  .present-brand b, .present-hint { display: none; }
+  .present-body.s-twin .twin-stage { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sim-panel.running .sim-icon, .outlook-panel.danger .outlook-headline svg, .present-num.over strong,
+  .twin-air path, .twin-gas.over ellipse, .twin-bubble, .twin-drop, .twin-led, .present-body,
+  .readouts.pulse-a > *, .readouts.pulse-b > * { animation: none !important; }
+  .sys-diagram .sys-packet, .sys-diagram .sys-node { animation: none !important; }
+  .twin-bubble { display: none; }
+  .tour-spot, .tour-card, .sim-track i { transition: none; }
+}
+/* Let the dots and the traced packet show above and below the 2px line, but not past its ends. */
+.sys-line { overflow: visible; clip-path: inset(-10px 0); }
+.sys-link.vertical .sys-line { clip-path: inset(0 -10px); }
+@media (max-width: 900px) { .sys-row .sys-link .sys-line { clip-path: inset(0 -10px); } }

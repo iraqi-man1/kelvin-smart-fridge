@@ -1,18 +1,20 @@
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react';
 import * as ToggleGroup from '@radix-ui/react-toggle-group';
 import {
-  ArrowDown, ArrowUp, Binary, CircleAlert, CircleDot, Gauge, Grid3x3, LayoutGrid, Minus, Radar as RadarIcon, Thermometer,
+  ArrowDown, ArrowUp, Binary, Refrigerator, CircleAlert, CircleDot, Gauge, Grid3x3, LayoutGrid, Minus, Radar as RadarIcon, Thermometer,
   type LucideIcon,
 } from 'lucide-react';
 import { ScaleBar, niceStep } from './Charts';
 import { exceeds, fmt, limitFor, metricInfo, metrics, scaleMax, shortTime } from './data';
 import { useT } from './i18n';
+import { CountUp } from './Showcase';
+import { TwinView } from './Twin';
 import type { Metric, ReadoutStyle, Reading, Settings } from './types';
 
 /** Every way the four readings can be drawn. The first is the original look. */
 export const readoutStyles: { id: ReadoutStyle; icon: LucideIcon }[] = [
   { id: 'cards', icon: LayoutGrid }, { id: 'gauge', icon: Gauge }, { id: 'heatmap', icon: Grid3x3 }, { id: 'tubes', icon: Thermometer },
-  { id: 'rings', icon: CircleDot }, { id: 'radar', icon: RadarIcon }, { id: 'led', icon: Binary },
+  { id: 'rings', icon: CircleDot }, { id: 'radar', icon: RadarIcon }, { id: 'led', icon: Binary }, { id: 'twin', icon: Refrigerator },
 ];
 export const isReadoutStyle = (v: unknown): v is ReadoutStyle => readoutStyles.some(s => s.id === v);
 
@@ -131,7 +133,7 @@ const reading = (row: Row) => `${row.name} ${row.text} ${row.unit}`;
 function CardsView({ rows, settings }: { rows: Row[]; settings: Settings }) {
   return <>{rows.map(row => <article className={`metric-card ${row.metric} ${row.over ? 'is-over' : ''}`} key={row.metric}>
     <CardHead row={row}/>
-    <div className="metric-value" dir="ltr"><strong className="mono">{row.text}</strong><span>{row.unit}</span></div>
+    <div className="metric-value" dir="ltr"><strong className="mono">{row.value === undefined ? row.text : <CountUp value={row.value} digits={row.digits}/>}</strong><span>{row.unit}</span></div>
     <Meta row={row}/>
     <ScaleBar metric={row.metric} value={row.value} settings={settings}/>
   </article>)}</>;
@@ -214,7 +216,7 @@ function HeatCard({ row, readings, now, settings }: { row: Row; readings: Readin
   const hoverCell = hover === null ? null : cells[hover];
   return <article className={`metric-card heat-card ${row.over ? 'is-over' : ''}`}>
     <CardHead row={row}/>
-    <div className="metric-value" dir="ltr"><strong className="mono">{row.text}</strong><span>{row.unit}</span></div>
+    <div className="metric-value" dir="ltr"><strong className="mono">{row.value === undefined ? row.text : <CountUp value={row.value} digits={row.digits}/>}</strong><span>{row.unit}</span></div>
     <Meta row={row}/>
     <div className="hm-grid" dir="ltr" role="img" aria-label={`${reading(row)} · ${t.view.heatTitle}`} onPointerLeave={() => setHover(null)}>
       {cells.map((c, k) => <i key={k} onPointerEnter={() => setHover(k)}
@@ -439,9 +441,21 @@ type ReadoutsProps = {
 export function Readouts({ style, onStyle, readings, latest, previous, settings, now }: ReadoutsProps) {
   const { t } = useT();
   const rows = buildRows(t, settings, latest, previous);
-  return <section className="readouts-wrap">
+  // A soft glow runs over the readouts each time a new reading lands (not on the first one).
+  const [pulse, setPulse] = useState(0);
+  const seen = useRef(latest?.timestamp);
+  useEffect(() => {
+    if (!latest || latest.timestamp === seen.current) return;
+    const first = seen.current === undefined;
+    seen.current = latest.timestamp;
+    if (first || reduced()) return;
+    setPulse(p => p + 1);
+    const id = setTimeout(() => setPulse(0), 900);
+    return () => clearTimeout(id);
+  }, [latest?.timestamp]); // eslint-disable-line react-hooks/exhaustive-deps
+  return <section className="readouts-wrap" data-tour="readouts">
     <StylePicker value={style} onChange={onStyle}/>
-    <div className={`readouts v-${style}`} key={style}>
+    <div className={`readouts v-${style} ${pulse ? (pulse % 2 ? 'pulse-a' : 'pulse-b') : ''}`} key={style}>
       {style === 'cards' && <CardsView rows={rows} settings={settings}/>}
       {style === 'gauge' && <GaugeView rows={rows}/>}
       {style === 'heatmap' && <HeatView rows={rows} readings={readings} now={now} settings={settings}/>}
@@ -449,6 +463,7 @@ export function Readouts({ style, onStyle, readings, latest, previous, settings,
       {style === 'rings' && <RingsView rows={rows}/>}
       {style === 'radar' && <RadarView rows={rows} previous={previous} settings={settings}/>}
       {style === 'led' && <LedView rows={rows} settings={settings}/>}
+      {style === 'twin' && <TwinView latest={latest} settings={settings}/>}
     </div>
   </section>;
 }

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowLeft, ArrowRight, Check, CircleAlert, FileSpreadsheet,
+  ArrowLeft, ArrowRight, Check, CircleAlert, Compass, FileSpreadsheet, Presentation as PresentIcon,
   ExternalLink, LayoutPanelLeft, Lock, Menu, PlugZap, RefreshCw, Moon, Search, Settings2, Sun, X,
 } from 'lucide-react';
 import { StripChart, type Comparison } from './Charts';
@@ -19,6 +19,8 @@ import { api, canManage, type Prefs, type User } from './accountApi';
 import { SupportPage } from './SupportPage';
 import { SideNav } from './SideNav';
 import { SystemPage } from './SystemPage';
+import { SimPanel, useFaultSim, type Fault } from './Simulate';
+import { Outlook, Presentation, Tour, tourDone } from './Showcase';
 import { UsersPage } from './Users';
 import { ConnectGuide } from './Connect';
 import type { LockPrefs } from './LockScreen';
@@ -148,6 +150,44 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
   }, [mode, fetchLive]);
 
   const readings = mode === 'demo' ? demo : live;
+  // Demo: play a fault live, and send the alert to the phone once a limit is crossed.
+  const sim = useFaultSim({
+    setDemo, settings,
+    onCross: async r => {
+      if (!canManage(user)) { notify(t.wow.sim.onlyAdmin); return; }
+      try {
+        const res = await fetch('/api/alerts/demo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ values: { temperature: r.temperature, humidity: r.humidity, eco2: r.eco2, tvoc: r.tvoc } }) });
+        if (res.status === 429) { notify(t.wow.sim.wait); return; }
+        const body = res.ok ? await res.json() : { sent: [] };
+        const sent: string[] = Array.isArray(body.sent) ? body.sent : [];
+        notify(sent.length ? t.wow.sim.sent(sent.map(c => c === 'telegram' ? 'Telegram' : 'ntfy').join(' + ')) : t.wow.sim.notSent);
+      } catch { notify(t.wow.sim.notSent); }
+    },
+    onDone: stopped => notify(stopped ? t.wow.sim.stopped : t.wow.sim.done),
+  });
+  const startSim = (fault: Fault) => { const last = demo.at(-1); if (mode === 'demo' && last) sim.start(fault, last); };
+  const simPanel = mode === 'demo' ? <div data-tour="sim"><SimPanel run={sim.run} onStart={startSim} onStop={sim.stop}/></div> : null;
+  // Stop a running fault when switching to live readings.
+  useEffect(() => { if (mode !== 'demo' && sim.run) sim.stop(); }, [mode]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [presenting, setPresenting] = useState(false);
+  const [touring, setTouring] = useState(false);
+  // First visit: a short tour (not for automated browsers, so tests are not covered by it).
+  useEffect(() => {
+    if (tourDone() || navigator.webdriver) return;
+    const id = setTimeout(() => setTouring(true), 1200);
+    return () => clearTimeout(id);
+  }, []);
+  // P opens presentation mode from anywhere, except while typing.
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      if (e.key.toLowerCase() !== 'p' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (el.closest('input, textarea, select, [contenteditable="true"], [role="dialog"]')) return;
+      setPresenting(true);
+    };
+    addEventListener('keydown', key);
+    return () => removeEventListener('keydown', key);
+  }, []);
   const latest = readings.at(-1);
   const previous = readings.at(-2);
   // One reading is kept every minute (fixed); the device counts as offline after a few missed.
@@ -362,7 +402,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
     </header>
     {mobileNav && <button className="sidebar-scrim" onClick={() => setMobileNav(false)} aria-label={t.closeMenu}/>}
 
-    <aside className="sidebar">
+    <aside className="sidebar" data-tour="nav">
       <div className="brand"><img className="brand-mark" src="/favicon.svg" alt="" aria-hidden="true"/><div><span className="wordmark" lang="en">{APP_NAME}</span><small>{t.tagline}</small></div></div>
       <SideNav page={page} admin={canManage(user)} unread={unread} onGo={go} flat={mode2 !== 'side' && mode2 !== 'side-end'} magnify={mode2 === 'dock'}/>
       {/* Your own things sit at the bottom: settings, theme, lock, then your account. */}
@@ -392,6 +432,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
           <span className="date">{dateFormat(now, lang)}</span>
           <button className="icon-button layout-button" onClick={() => setLayoutOpen(true)} aria-label={t.navLayout.button} title={t.navLayout.button}><LayoutPanelLeft size={18}/></button>
           {DATA_PAGES.includes(page) && <>
+          <Tip text={`${t.wow.present.button} · P`}><button className="icon-button present-button" data-tour="present" onClick={() => setPresenting(true)} aria-label={t.wow.present.button} aria-keyshortcuts="P"><PresentIcon size={18}/></button></Tip>
           <button className="button" onClick={exportData} disabled={exporting}><FileSpreadsheet size={16}/>{t.exportCsv}</button>
           <button className="button primary" onClick={refresh} disabled={refreshing}><RefreshCw size={16} className={refreshing ? 'spin' : ''}/>{t.refresh}</button>
           </>}
@@ -402,20 +443,21 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
 
       {page === 'users' && canManage(user) && <UsersPage me={user} notify={notify}/>}
 
-      {page === 'system' && <SystemPage user={user} mode={mode}/>}
+      {page === 'system' && <SystemPage user={user} mode={mode} latestTs={latest?.timestamp}/>}
       {page === 'support' && <SupportPage user={user} notify={notify}/>}
       {page === 'audit' && canManage(user) && <AuditPage/>}
 
-      {(DATA_PAGES.includes(page) || page === 'system') && <section className={`status-strip ${status.tone}`} aria-label={t.status.aria}>
+      {(DATA_PAGES.includes(page) || page === 'system') && <section className={`status-strip ${status.tone}`} aria-label={t.status.aria} data-tour="status">
         <div><span>{t.status.source}</span><button className="source-button" onClick={openConnect}><i className={`dot ${mode === 'live' ? (connected ? 'on' : 'off') : 'demo'}`}/>{mode === 'demo' ? t.status.demo : t.status.live}</button></div>
         <div><span>{t.status.last}</span><b>{latest ? <><span className="mono" dir="ltr">{timeFormat(latest.timestamp)}</span> <span className="muted">· {t.ago(age)}</span></> : '—'}</b></div>
         <div><span>{t.status.interval}</span><b>{t.status.fixedEvery}{latest && now < latest.timestamp + READING_EVERY && <span className="muted"> · {t.status.next} <span className="mono" dir="ltr">{shortTime(latest.timestamp + READING_EVERY)}</span></span>}</b></div>
         <div className="status-cell"><span>{t.status.state}</span><b>{status.tone !== 'ok' && <CircleAlert size={15}/>}{status.text}</b></div>
       </section>}
 
+      {page === 'overview' && simPanel}
       {(page === 'overview' || page === 'sensors') && readouts}
 
-      {page === 'overview' && <div className="grid">{chart}<div className="side-stack">{device}{todayPanel}</div>{energySummary}{readingTable()}</div>}
+      {page === 'overview' && <div className="grid">{chart}<div className="side-stack">{device}{todayPanel}</div><Outlook readings={readings} settings={settings}/>{energySummary}{readingTable()}</div>}
 
       {page === 'energy' && <EnergyPage readings={readings} settings={settings} now={now} onSettings={openSettings}/>}
 
@@ -576,6 +618,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
       </section></div>}
 
       {page === 'guide' && <div className="grid"><section className="panel span-all form-page">
+      <button className="button primary tour-start" onClick={() => { navigate('overview'); setTimeout(() => setTouring(true), 400); }}><Compass size={16}/>{t.wow.tour.start}</button>
       <ol className="guide-list">{t.guideSteps.map(s => <li key={s.h}><h2>{s.h}</h2><p>{s.p}</p></li>)}</ol>
       <h2 className="sub-head">{t.guideDocs}</h2>
       <div className="doc-links">
@@ -593,6 +636,8 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
       </footer>
     </main>
 
+    <Presentation open={presenting} onClose={() => setPresenting(false)} readings={readings} settings={settings} title={APP_NAME} extra={simPanel}/>
+    <Tour open={touring && page === 'overview'} onClose={() => setTouring(false)}/>
     {toast && <div className="toast" role="status"><Check size={16}/>{toast}<button onClick={() => setToast('')} aria-label={t.close}><X size={14}/></button></div>}
     {layoutOpen && <NavLayoutDialog mode={navMode} hide={navHide} onClose={() => setLayoutOpen(false)}
       onMode={m => { vt(() => setNavMode(m)); savePrefs({ nav: m }); }} onHide={v => { setNavHide(v); savePrefs({ navHide: v }); }}/>}

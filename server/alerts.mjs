@@ -15,6 +15,7 @@ const TEXT = {
     alert: '⚠️ {sensor} {state}\nالقراءة: {value}\nالحد: {limit}\nالجهاز: {device}\nالوقت: {time}',
     back: '✅ {sensor} رجعت للمعدل الطبيعي: {value}',
     test: '🧪 Kelvin: رسالة تجريبية بالشكل الذي ستصلك به التنبيهات:',
+    demo: '🧪 Kelvin: محاكاة عطل (وضع تجريبي، مو قراءة حقيقية):',
   },
   en: {
     names: { temperature: 'Temperature', humidity: 'Humidity', eco2: 'eCO2', tvoc: 'TVOC' },
@@ -22,6 +23,7 @@ const TEXT = {
     alert: '⚠️ {sensor} {state}\nReading: {value}\nLimit: {limit}\nDevice: {device}\nTime: {time}',
     back: '✅ {sensor} is back to normal: {value}',
     test: '🧪 Kelvin: a test message, shaped like your alerts:',
+    demo: '🧪 Kelvin: simulated fault (demo mode, not a real reading):',
   },
   ms: {
     names: { temperature: 'Suhu', humidity: 'Kelembapan', eco2: 'eCO2', tvoc: 'TVOC' },
@@ -29,6 +31,7 @@ const TEXT = {
     alert: '⚠️ {sensor} {state}\nBacaan: {value}\nHad: {limit}\nPeranti: {device}\nMasa: {time}',
     back: '✅ {sensor} kembali normal: {value}',
     test: '🧪 Kelvin: mesej ujian, sama bentuk dengan amaran anda:',
+    demo: '🧪 Kelvin: simulasi kerosakan (mod demo, bukan bacaan sebenar):',
   },
 };
 
@@ -212,6 +215,26 @@ export function createAlerts({ file, load, save, loadState, saveState, env = pro
       });
       if (channel === 'ntfy') return sendNtfy({ kind: 'test', title: tx.test.replace(/:$/, ''), message: sample });
       return send(`${tx.test}\n\n${sample}`);
+    },
+    /**
+     * A simulated fault from the dashboard's demo mode: the alert as it would arrive, marked as a
+     * simulation, on every channel that is set up. Returns the channels it went to.
+     */
+    async demo(values) {
+      await ready;
+      const tx = text();
+      const lines = [];
+      for (const [m, unit] of Object.entries(METRICS)) {
+        const v = Number(values?.[m]), { max } = config.limits[m];
+        if (!Number.isFinite(v) || max === null || v <= max) continue;
+        lines.push(render(template('alert'), {
+          sensor: tx.names[m], state: tx.high, value: `${Math.round(v)} ${unit}`, limit: `${max} ${unit}`, device: 'ESP32-DEMO', time: clock(),
+        }));
+      }
+      if (!lines.length) return [];
+      const channels = [telegramReady() && 'telegram', ntfyReady() && 'ntfy'].filter(Boolean);
+      await deliver({ kind: 'alert', title: tx.demo.replace(/:$/, ''), message: `${tx.demo}\n\n${lines.join('\n\n')}` });
+      return channels;
     },
     async check(reading) {
       await ready;
