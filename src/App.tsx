@@ -26,7 +26,7 @@ import { EnergyPage, useEnergy } from './Energy';
 import { downloadExcel } from './excel';
 import { dictionaries, I18n, langs } from './i18n';
 import { parts } from './power';
-import { Secret, SecretInput, Segmented, SelectField, SwitchField, ThemeToggle, TooltipProvider, useTheme } from './ui';
+import { Secret, SecretInput, Segmented, SelectField, SwitchField, ThemeToggle, Tip, TooltipProvider, useTheme } from './ui';
 import { isNavMode, type NavMode } from './types';
 import type { ChartStyle, Lang, Metric, NtfyPriority, Page, ReadoutStyle, Reading, Settings, TelegramConfig } from './types';
 
@@ -258,7 +258,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
 
   function readingTable() {
     const full = page === 'history';
-    return <section className={`panel readings-panel ${full ? 'span-all' : 'span-2'}`}>
+    return <section className="panel readings-panel span-all">
       <header className="panel-head">
         <div><h2>{full ? t.table.all : t.table.latest}</h2><p>{full ? t.table.count(filteredReadings.length) : t.table.lastOf(rows.length, readings.length)}</p></div>
         {!full && <button className="text-button" onClick={() => navigate('history')}>{t.table.viewLog}<Forward size={15}/></button>}
@@ -369,7 +369,8 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
       <div className="nav-group nav-bottom">
         <button className={`nav-item ${page === 'settings' ? 'active' : ''}`} onClick={openSettings} aria-current={page === 'settings' ? 'page' : undefined}><Settings2 size={18}/><span>{t.settings}</span></button>
         <button className="nav-item" onClick={toggleTheme}>{theme === 'dark' ? <Sun size={18}/> : <Moon size={18}/>}<span>{theme === 'dark' ? t.lightMode : t.darkMode}</span></button>
-        <button className="nav-item" onClick={() => { setMobileNav(false); onLock(); }}><Lock size={18}/><span>{t.lock.now}</span><kbd className="nav-kbd" dir="ltr">Ctrl ⇧ L</kbd></button>
+        {/* The shortcut sits in a tooltip: beside the label it squeezed "Lock screen" into "Lock scre…". */}
+        <Tip text={`${t.lock.now} · Ctrl ⇧ L`}><button className="nav-item" aria-keyshortcuts="Control+Shift+L" onClick={() => { setMobileNav(false); onLock(); }}><Lock size={18}/><span>{t.lock.now}</span></button></Tip>
       </div>
       <button className={`user-chip ${page === 'account' ? 'active' : ''}`} onClick={() => navigate('account')} aria-current={page === 'account' ? 'page' : undefined}>
         <Avatar user={user} size={34}/>
@@ -414,7 +415,7 @@ function App({ user, onUser, onSignedOut, lang, setLang, onLock, lockPrefs, setL
 
       {(page === 'overview' || page === 'sensors') && readouts}
 
-      {page === 'overview' && <div className="grid">{chart}{device}{energySummary}{readingTable()}{todayPanel}</div>}
+      {page === 'overview' && <div className="grid">{chart}<div className="side-stack">{device}{todayPanel}</div>{energySummary}{readingTable()}</div>}
 
       {page === 'energy' && <EnergyPage readings={readings} settings={settings} now={now} onSettings={openSettings}/>}
 

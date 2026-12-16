@@ -109,16 +109,16 @@ function Cartesian({ style, data, start, end, settings }: Props) {
         const n = Math.max(10, Math.floor(plotW / 15)), w = plotW / n;
         const sky = buckets(data, metric, start, end, n);
         marks = <>
-          <defs><linearGradient id={gid} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0a0f24"/><stop offset="1" stopColor="#2a2150"/></linearGradient></defs>
+          <defs><linearGradient id={gid} x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: 'var(--sky-top)' }}/><stop offset="1" style={{ stopColor: 'var(--sky-bottom)' }}/></linearGradient></defs>
           <rect x={padL} y={0} width={plotW} height={bottom + 4} rx="6" fill={`url(#${gid})`}/>
-          {Array.from({ length: Math.floor(plotW / 55) }, (_, k) => <circle key={k} className="star" cx={padL + hash(k, 1) * plotW} cy={4 + hash(k, 2) * (bottom - top) * 0.45} r={0.6 + hash(k, 3) * 0.8} fill="#fff" style={{ animationDelay: `${(hash(k, 4) * 3).toFixed(2)}s` }}/>)}
+          {Array.from({ length: Math.floor(plotW / 55) }, (_, k) => <circle key={k} className="star" cx={padL + hash(k, 1) * plotW} cy={4 + hash(k, 2) * (bottom - top) * 0.45} r={0.6 + hash(k, 3) * 0.8} style={{ fill: 'var(--sky-star)', animationDelay: `${(hash(k, 4) * 3).toFixed(2)}s` }}/>)}
           {sky.map((b, k) => {
             const h = 10 + norm(b.avg) * (bottom - top - 12), over = b.hi >= limit, bx = x(b.t) - w / 2 + 1, bw = Math.max(5, w - 2), rows = Math.floor((h - 3) / 6);
             return <g key={b.t}>
-              <rect x={bx} y={bottom - h} width={bw} height={h} fill={over ? '#5a1b25' : `color-mix(in srgb, ${color} 38%, #0b1020)`} stroke={over ? '#ff6b6b' : `color-mix(in srgb, ${color} 70%, #0b1020)`} strokeWidth=".6"/>
+              <rect x={bx} y={bottom - h} width={bw} height={h} strokeWidth=".6" style={{ fill: over ? 'var(--sky-over)' : `color-mix(in srgb, ${color} var(--sky-mix), var(--sky-base))`, stroke: over ? 'var(--sky-over-line)' : `color-mix(in srgb, ${color} var(--sky-mix-line), var(--sky-base))` }}/>
               {Array.from({ length: rows }, (_, r) => [0, 1].map(c => hash(k * 7 + c, r) < 0.3 + 0.6 * norm(b.avg)
-                ? <rect key={`${r}-${c}`} x={bx + 1.5 + c * ((bw - 3) / 2)} y={bottom - h + 3 + r * 6} width={Math.max(1.4, (bw - 3) / 2 - 1.2)} height="3" fill={over ? '#ff9a9a' : '#ffe9a3'} opacity=".92"/> : null))}
-              {over && <circle className="beacon" cx={bx + bw / 2} cy={bottom - h - 3} r="2" fill="#ff4d4d"/>}
+                ? <rect key={`${r}-${c}`} x={bx + 1.5 + c * ((bw - 3) / 2)} y={bottom - h + 3 + r * 6} width={Math.max(1.4, (bw - 3) / 2 - 1.2)} height="3" opacity=".92" style={{ fill: over ? 'var(--sky-over-window)' : 'var(--sky-window)' }}/> : null))}
+              {over && <circle className="beacon" cx={bx + bw / 2} cy={bottom - h - 3} r="2" style={{ fill: 'var(--sky-over-line)' }}/>}
             </g>;
           })}
         </>;
